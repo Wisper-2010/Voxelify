@@ -1077,6 +1077,29 @@ html:is(.hasbg,.inkfix) :is(h2,h3,.hint,small){text-shadow:0 0 2px var(--tsh),0 
 @keyframes bdhold{from{box-shadow:inset 0 0 0 100vmax #0000}to{box-shadow:inset 0 0 0 100vmax #0007}}
 /* the track editor: no palette from the cover */
 #ted .fld:has(>#tpal){display:none!important}
+/* phones: a compact layout — smaller buttons kept together, tighter list, the text no larger than it needs to be */
+@media (max-width:600px){
+ header{padding:6px 6px 4px 10px!important;gap:0!important}
+ header h1 img,#logo img{width:30px!important;height:30px!important}
+ header button.g,header #add{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;font-size:18px!important}
+ header #add{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;margin-right:2px!important}
+ #q{height:38px!important;font-size:14.5px!important;padding:8px 12px 8px 38px!important;margin:0 10px 8px!important;width:calc(100% - 20px)!important}
+ #setuphint{font-size:13.5px!important;padding:8px 10px!important;margin:0 8px 8px!important;width:auto!important;gap:6px!important;border-radius:14px!important}
+ #setuphint button{min-height:32px!important;padding:5px 12px!important;font-size:13.5px!important}
+ #tabs{gap:4px!important}
+ #tabs button{padding:5px 11px!important;font-size:14px!important;min-height:32px!important;height:32px!important}
+ #srt{width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important}
+ #list{padding:2px 6px!important}
+ #list .greet{font-size:18px!important;margin:2px 4px 6px!important}
+ #list .shh{font-size:17px!important;margin:8px 2px 4px!important}
+ #list .tile{height:44px!important;min-height:44px!important;font-size:13.5px!important}
+ #list .row{padding:5px 8px!important;margin:3px 0 1px!important;gap:8px!important;min-height:0!important}
+ #list .row>svg.nocov,#list .row>img,#list .row>.cv{width:40px!important;height:40px!important;flex:0 0 40px!important}
+ #list .row .n b{font-size:14.5px!important}
+ #list .row .n small{font-size:12px!important}
+ #list .row .more{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important}
+ #ft{padding:6px 8px 8px 6px!important}
+}
 #callui .clin{position:relative;width:100%;height:100%;box-sizing:border-box;padding:14px 14px calc(18px + env(safe-area-inset-bottom,0px));gap:8px}.cltop{display:flex;align-items:center;width:100%;gap:4px}.cltop .g{color:#fff}.clgap{flex:1}.cping{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}.cping.ok{color:#4ade80}.cping.mid{color:#facc15}.cping.bad{color:#f87171}
 .clstage{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}.clwho{display:flex;flex-direction:column;align-items:center;gap:8px}.clico{display:flex;gap:8px;min-height:20px;font-size:18px;opacity:.85}.clspk{display:inline-flex;border-radius:50%}.spk{box-shadow:0 0 0 3px #22c55e,0 0 18px #22c55e99;border-radius:50%;transition:box-shadow .12s}
 .clvids{display:none;flex:1;min-height:0;width:100%;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}.clstage.vid .clvids{display:flex}.clstage.vid .clwho{flex-direction:row;gap:12px}.clstage.vid #clav{display:none}.clv{flex:1 1 300px;min-width:0;max-width:100%;max-height:100%;border-radius:16px;background:#000;object-fit:contain;cursor:pointer}.clvids{position:relative}.clv{height:100%;flex:1 1 260px}.clv.lc,.clv.ls{position:absolute;bottom:8px;width:min(190px,30%);height:auto;max-height:40%;border:2px solid #fff5;z-index:1}.clv.lc{inset-inline-end:8px}.clv.ls{inset-inline-start:8px}.clv.lc:only-child,.clv.ls:only-child{position:static;width:auto;height:100%;max-height:100%}.clv.mir{transform:scaleX(-1)}.clv.big,.clv.lc.big,.clv.ls.big{position:absolute;inset:0;width:100%;height:100%;max-height:100%;z-index:2}
@@ -1371,7 +1394,7 @@ html.saver .rbadge.owner{animation:none}
 <button id="add" aria-label="Add files"><i data-i="plus"></i> <span class="al">Add files</span></button><button class="g" id="addf" aria-label="Add a folder"><i data-i="folder"></i></button><button class="g" id="albb" aria-label="Albums"><i data-i="disc"></i></button><button class="g" id="onb" aria-label="Search the internet"><i data-i="globe"></i></button><button class="g" id="meb" aria-label="Profile"></button><button class="g" id="gear" aria-label="Settings"><i data-i="gear"></i></button>
 <input type="file" id="fold" multiple webkitdirectory hidden><input type="file" id="file" multiple accept="audio/*,video/*,.mp3,.mp4,.m4a,.wav,.ogg,.flac,.aac,.lrc,.txt,.voxelify" hidden></header>
 <input id="q" type="search" placeholder="Search title, artist, album, lyrics" aria-label="Search" list="rs" autocomplete="off"><datalist id="rs"></datalist>
-<div id="tbar"><div class="seg" id="tabs"><button data-t="all" class="on">All</button><button data-t="disc">For you</button><button data-t="fav">Favorites ♥</button><button data-t="lyr">Lyrics ♪</button></div><div class="seg" id="srtw"><button id="srt" aria-label="Sort"><i data-i="sort"></i></button></div></div>
+<div id="tbar"><div class="seg" id="tabs"><button data-t="all" class="on">All</button><button data-t="disc">For you</button><button data-t="fav">Favorites</button></div><div class="seg" id="srtw"><button id="srt" aria-label="Sort"><i data-i="sort"></i></button></div></div>
 <div id="togbar" role="button" tabindex="0" hidden></div><div id="focbar" role="button" tabindex="0" hidden></div><div id="cnt" class="hint" hidden></div>
 <div id="ppl" hidden></div><div id="ctres" hidden></div><div id="list" role="list"></div>
 <footer id="ft">
