@@ -82,7 +82,9 @@
             ".wav",
             ".aac",
             ".webm",
-            ".mp4"
+            ".mp4",
+            ".voxelify",
+            "application/octet-stream"
           ]
         }
       ]
@@ -110,6 +112,9 @@
         ],
         "audio/aac": [
           ".aac"
+        ],
+        "application/x-voxelify": [
+          ".voxelify"
         ]
       },
       "launch_type": "multiple-clients"
