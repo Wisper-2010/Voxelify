@@ -1120,6 +1120,11 @@ html.lnoi header #logo{display:none!important}
 /* the name can be hidden; with the icon hidden too, an empty spot stays for the right click */
 html.lnon header h1 .tt{display:none!important}
 html.lnon.lnoi header h1{min-width:28px;min-height:28px}
+/* dragging a track to a new place: a line shows where it goes */
+#list .row.rdb{box-shadow:inset 0 3px 0 var(--acc)}
+#list .row.rda{box-shadow:inset 0 -3px 0 var(--acc)}
+#list .row.rdlift{position:relative;z-index:5;transition:none;box-shadow:0 10px 28px #0007;background:color-mix(in srgb,var(--panel) 92%,var(--acc));opacity:.96}
+#list .row{-webkit-touch-callout:none}
 #callui .clin{position:relative;width:100%;height:100%;box-sizing:border-box;padding:14px 14px calc(18px + env(safe-area-inset-bottom,0px));gap:8px}.cltop{display:flex;align-items:center;width:100%;gap:4px}.cltop .g{color:#fff}.clgap{flex:1}.cping{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}.cping.ok{color:#4ade80}.cping.mid{color:#facc15}.cping.bad{color:#f87171}
 .clstage{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}.clwho{display:flex;flex-direction:column;align-items:center;gap:8px}.clico{display:flex;gap:8px;min-height:20px;font-size:18px;opacity:.85}.clspk{display:inline-flex;border-radius:50%}.spk{box-shadow:0 0 0 3px #22c55e,0 0 18px #22c55e99;border-radius:50%;transition:box-shadow .12s}
 .clvids{display:none;flex:1;min-height:0;width:100%;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}.clstage.vid .clvids{display:flex}.clstage.vid .clwho{flex-direction:row;gap:12px}.clstage.vid #clav{display:none}.clv{flex:1 1 300px;min-width:0;max-width:100%;max-height:100%;border-radius:16px;background:#000;object-fit:contain;cursor:pointer}.clvids{position:relative}.clv{height:100%;flex:1 1 260px}.clv.lc,.clv.ls{position:absolute;bottom:8px;width:min(190px,30%);height:auto;max-height:40%;border:2px solid #fff5;z-index:1}.clv.lc{inset-inline-end:8px}.clv.ls{inset-inline-start:8px}.clv.lc:only-child,.clv.ls:only-child{position:static;width:auto;height:100%;max-height:100%}.clv.mir{transform:scaleX(-1)}.clv.big,.clv.lc.big,.clv.ls.big{position:absolute;inset:0;width:100%;height:100%;max-height:100%;z-index:2}
@@ -7908,24 +7913,11 @@ addEventListener('click',e=>{if(BD.ok===e.target||!bdIs(e.target))return;e.stopI
  if(Date.now()-BD.done>1500&&Date.now()-BD.hint>4000){BD.hint=Date.now();toast(tr('Hold the empty space to close, or press ×'))}},true);
 addEventListener('contextmenu',e=>{if(bdIs(e.target)){e.preventDefault();e.stopImmediatePropagation()}},true);
 
-/* your own order: lift a track higher or lower in the list (in an album it moves inside the album) */
+/* your own order: drag a track where you want it (in an album it moves inside the album) */
 SORTS[0][1]='My order';try{setSort()}catch(e){}
-Object.assign(IC,{mvup:'<path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>',mvdown:'<path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/>',mvtop:'<path d="M5 4h14"/><path d="M12 20V9"/><path d="M6 14l6-6 6 6"/>'});
 const ordK=t=>typeof t.ord==='number'?t.ord:t.added;
 cmp.new=(a,b)=>ordK(a)-ordK(b);
 const ordCan=()=>!pg&&['all','fav','pl'].includes(tab)&&!$('q').value.trim();
-async function ordMove(t,how){if(sortBy!=='new'){sortBy='new';try{localStorage.setItem('voxelify-sort',sortBy)}catch(e){}setSort()}
- const pp=tab==='pl'?plById(plOpen):null;
- if(pp){const L=pp.ids,i=L.indexOf(t.id);if(i<0)return;const j=how==='top'?0:i+(how==='up'?-1:1);if(j<0||j>=L.length||j===i)return;L.splice(i,1);L.splice(j,0,t.id);savePl();draw();return}
- const l=shown(),i=l.findIndex(x=>x.id===t.id);if(i<0)return;const j=how==='top'?0:i+(how==='up'?-1:1);if(j<0||j>=l.length||j===i)return;
- const me=tracks.find(x=>x.id===t.id)||t;
- if(how==='top'){me.ord=ordK(l[0])-1;await saveMeta(me)}
- else{const o=tracks.find(x=>x.id===l[j].id)||l[j];let a=ordK(me),b=ordK(o);if(a===b)b=a+(how==='up'?-1:1);me.ord=b;o.ord=a;await saveMeta(me);await saveMeta(o)}
- draw()}
-trackMenu=(f=>function(t){const L=f.apply(this,arguments);if(!Array.isArray(L)||!t||typeof t.id!=='number'||!tracks.some(x=>x.id===t.id)||!ordCan())return L;
- const l=tab==='pl'&&plById(plOpen)?plById(plOpen).ids:shown().map(x=>x.id),i=l.indexOf(t.id);if(i<0||l.length<2)return L;
- const M=[...(i>0?[{ic:'mvup',l:tr('Move up'),f:()=>ordMove(t,'up')},...(i>1?[{ic:'mvtop',l:tr('Move to the top'),f:()=>ordMove(t,'top')}]:[])]:[]),...(i<l.length-1?[{ic:'mvdown',l:tr('Move down'),f:()=>ordMove(t,'down')}]:[])];
- const k=L.findIndex(x=>x&&x.ic==='next');L.splice(k>=0?k:L.length,0,...M);return L})(trackMenu);
 /* ---------- floating cards (like "Sending to …"): drag them anywhere, throw them out of the window or press × to hide, Ctrl+Z brings the last one back ---------- */
 const FLW={st:[]};
 const flwKey=el=>'voxelify-flw:'+el.id;
@@ -8008,6 +8000,40 @@ lookMarks=(f=>function(){f.apply(this,arguments);document.documentElement.classL
 logoMenu=(f=>function(){const L=f.apply(this,arguments);L.push({ic:cfg.lname==='off'?'plus':'minus',l:tr(cfg.lname==='off'?'Show the name':'Hide the name'),f:()=>lookSet('lname',cfg.lname==='off'?'on':'off')});return L})(logoMenu);
 {const s=document.querySelector('.seg[data-k=lname]');if(s)s.addEventListener('click',()=>setTimeout(()=>{try{persist()}catch(e){}},0))}
 try{lookMarks()}catch(e){}
+/* ---------- your own order by dragging: with the mouse just drag a track; on a phone hold it, then move the finger ---------- */
+async function ordDrop(id,tid,after){if(id===tid)return;
+ if(sortBy!=='new'){sortBy='new';try{localStorage.setItem('voxelify-sort',sortBy)}catch(e){}setSort()}
+ const pp=tab==='pl'?plById(plOpen):null;
+ if(pp){const L=pp.ids,i=L.indexOf(id);if(i<0)return;L.splice(i,1);const j=L.indexOf(tid);if(j<0){L.splice(i,0,id);return}L.splice(j+(after?1:0),0,id);savePl();draw();return}
+ const l=shown().filter(x=>x.id!==id);let j=l.findIndex(x=>x.id===tid);if(j<0)return;if(after)j++;
+ const me=tracks.find(x=>x.id===id);if(!me)return;const P=l[j-1],N=l[j];
+ me.ord=P&&N?(ordK(P)+ordK(N))/2:P?ordK(P)+1:N?ordK(N)-1:ordK(me);await saveMeta(me);draw()}
+const rdRow=el=>el&&el.closest&&el.closest('#list .row[data-id]');
+function rdMark(row,after){document.querySelectorAll('#list .rdb,#list .rda').forEach(r=>r.classList.remove('rdb','rda'));if(row)row.classList.add(after?'rda':'rdb')}
+const rdAfter=(row,y)=>{const r=row.getBoundingClientRect();return y>r.top+r.height/2};
+/* mouse: the row is already draggable (onto Favorites or an album); dropped on another row it moves there */
+let rdId=0;
+document.addEventListener('dragstart',e=>{const r=rdRow(e.target);rdId=r?+r.dataset.id:0},true);
+document.addEventListener('dragend',()=>{rdId=0;rdMark(null)},true);
+document.addEventListener('dragover',e=>{if(!rdId||!ordCan())return;const r=rdRow(e.target);if(!r||+r.dataset.id===rdId){rdMark(null);return}
+ e.preventDefault();e.stopImmediatePropagation();try{e.dataTransfer.dropEffect='move'}catch(x){}rdMark(r,rdAfter(r,e.clientY))},true);
+document.addEventListener('drop',e=>{if(!rdId||!ordCan())return;const r=rdRow(e.target);if(!r||+r.dataset.id===rdId)return;
+ e.preventDefault();e.stopImmediatePropagation();const id=rdId,after=rdAfter(r,e.clientY);rdId=0;rdMark(null);document.documentElement.classList.remove('rowdrag');ordDrop(id,+r.dataset.id,after)},true);
+/* touch: a long press opens the menu as before; moving the finger while still holding closes it and drags the track */
+const RT={};
+document.addEventListener('touchstart',e=>{RT.row=null;if(e.touches.length!==1)return;const r=rdRow(e.target);if(!r||e.target.closest('button')||!ordCan())return;
+ const p=e.touches[0];Object.assign(RT,{row:r,x:p.clientX,y:p.clientY,armed:false,on:false,t:setTimeout(()=>{RT.armed=true},500)})},{passive:true});
+document.addEventListener('touchmove',e=>{if(!RT.row)return;const p=e.touches[0],d=Math.hypot(p.clientX-RT.x,p.clientY-RT.y);
+ if(!RT.armed){if(d>8){clearTimeout(RT.t);RT.row=null}return}
+ e.preventDefault();
+ if(!RT.on){if(d<10)return;RT.on=true;hideMenu();RT.row.classList.add('rdlift');try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}}
+ RT.row.style.transform=`translateY(${p.clientY-RT.y}px)`;
+ RT.row.style.pointerEvents='none';const u=rdRow(document.elementFromPoint(p.clientX,p.clientY));RT.row.style.pointerEvents='';
+ RT.over=u&&u!==RT.row?u:null;RT.after=RT.over?rdAfter(RT.over,p.clientY):false;rdMark(RT.over,RT.after);
+ const L=$('list').getBoundingClientRect();if(p.clientY<L.top+40)$('list').scrollTop-=8;else if(p.clientY>L.bottom-40)$('list').scrollTop+=8},{passive:false});
+const rtEnd=()=>{clearTimeout(RT.t);const r=RT.row;if(!r)return;RT.row=null;if(!RT.on)return;r.classList.remove('rdlift');r.style.transform='';rdMark(null);lpFired=Date.now();
+ if(RT.over)ordDrop(+r.dataset.id,+RT.over.dataset.id,RT.after)};
+document.addEventListener('touchend',rtEnd);document.addEventListener('touchcancel',rtEnd);
 if(fbOn()&&accCur()&&accCur().google)meLoad();
 
 if(fbOn()&&ACC.list.some(a=>a.google))fbInit();
