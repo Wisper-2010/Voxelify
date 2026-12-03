@@ -1070,6 +1070,8 @@ html:is(.hasbg,.inkfix) :is(h2,h3,.hint,small){text-shadow:0 0 2px var(--tsh),0 
 @media (hover:none){.pinl.stk .pinx{opacity:1}}
 .pinl.stk .trkp{left:12px;right:12px;bottom:auto;top:90px}
 @media (prefers-reduced-motion:reduce){.pinl.stk .pinc{transition:none}.pinl.stk .pinc.on .pinp img{animation:none}}
+/* one cursor everywhere: the neon cursor stays over text fields too; without it, the plain arrow everywhere */
+@media (pointer:fine){html.ccur input[type],html.ccur input:not([type]),html.ccur textarea,html.ccur [contenteditable]{cursor:none!important}html:not(.ccur),html:not(.ccur) *{cursor:default!important}}
 #callui .clin{position:relative;width:100%;height:100%;box-sizing:border-box;padding:14px 14px calc(18px + env(safe-area-inset-bottom,0px));gap:8px}.cltop{display:flex;align-items:center;width:100%;gap:4px}.cltop .g{color:#fff}.clgap{flex:1}.cping{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}.cping.ok{color:#4ade80}.cping.mid{color:#facc15}.cping.bad{color:#f87171}
 .clstage{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}.clwho{display:flex;flex-direction:column;align-items:center;gap:8px}.clico{display:flex;gap:8px;min-height:20px;font-size:18px;opacity:.85}.clspk{display:inline-flex;border-radius:50%}.spk{box-shadow:0 0 0 3px #22c55e,0 0 18px #22c55e99;border-radius:50%;transition:box-shadow .12s}
 .clvids{display:none;flex:1;min-height:0;width:100%;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}.clstage.vid .clvids{display:flex}.clstage.vid .clwho{flex-direction:row;gap:12px}.clstage.vid #clav{display:none}.clv{flex:1 1 300px;min-width:0;max-width:100%;max-height:100%;border-radius:16px;background:#000;object-fit:contain;cursor:pointer}.clvids{position:relative}.clv{height:100%;flex:1 1 260px}.clv.lc,.clv.ls{position:absolute;bottom:8px;width:min(190px,30%);height:auto;max-height:40%;border:2px solid #fff5;z-index:1}.clv.lc{inset-inline-end:8px}.clv.ls{inset-inline-start:8px}.clv.lc:only-child,.clv.ls:only-child{position:static;width:auto;height:100%;max-height:100%}.clv.mir{transform:scaleX(-1)}.clv.big,.clv.lc.big,.clv.ls.big{position:absolute;inset:0;width:100%;height:100%;max-height:100%;z-index:2}
@@ -7840,6 +7842,10 @@ function pinSrc(el){return el.closest('#ppins')?prof:el.closest('#pubpins')?pubD
 function pinMark(){const cur=queue[idx]&&queue[idx].id,on=!a.paused;document.querySelectorAll('#ppins .pinc,#pubpins .pinc').forEach(c=>{const s=pinSrc(c),k=s&&pinsOf(s)[+c.dataset.pin],m=!!k&&pinKey(k)===cur;c.classList.toggle('on',m&&on);c.classList.toggle('cur',m);const p=c.querySelector('.pinpl');if(p)p.innerHTML=ico(m&&on?'pause':'play')})}
 setInterval(pinMark,700);
 addEventListener('click',e=>{const b=e.target.closest('[data-pinp]');if(!b)return;const c=b.closest('.pinc');if(!c||!c.classList.contains('cur'))return;e.preventDefault();e.stopImmediatePropagation();$('pp').click();setTimeout(pinMark,60)},true);
+/* a track added by a link is still a library track after it played: its menu keeps Edit and Delete */
+trackMenu=(f=>function(t){if(t&&t.ls&&t._ls&&t.stream&&typeof t.id==='number'){const s=t.stream;delete t.stream;try{return f.apply(this,arguments)}finally{t.stream=s}}return f.apply(this,arguments)})(trackMenu);
+/* one cursor everywhere: the middle button does not turn it into the scrolling wheel */
+document.addEventListener('mousedown',e=>{if(e.button===1)e.preventDefault()},true);
 if(fbOn()&&accCur()&&accCur().google)meLoad();
 
 if(fbOn()&&ACC.list.some(a=>a.google))fbInit();
