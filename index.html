@@ -8034,6 +8034,31 @@ document.addEventListener('touchmove',e=>{if(!RT.row)return;const p=e.touches[0]
 const rtEnd=()=>{clearTimeout(RT.t);const r=RT.row;if(!r)return;RT.row=null;if(!RT.on)return;r.classList.remove('rdlift');r.style.transform='';rdMark(null);lpFired=Date.now();
  if(RT.over)ordDrop(+r.dataset.id,+RT.over.dataset.id,RT.after)};
 document.addEventListener('touchend',rtEnd);document.addEventListener('touchcancel',rtEnd);
+/* ---------- smooth playback on phones ---------- */
+/* 1) the echo (reverb) is only switched into the sound when it is used: when idle it still cost a lot of processor time and made weak phones stutter */
+let rvOn=true;
+fxApply=(f=>function(){const r=f.apply(this,arguments);try{if(ctx&&rvC&&gainN){const need=['uslow','reverb','slowed'].includes(cfg.sfx)||fxN('fxrv')>0;
+ if(need&&!rvOn){gainN.connect(rvC);rvOn=true}else if(!need&&rvOn){try{gainN.disconnect(rvC)}catch(e){}rvOn=false}}}catch(e){}return r})(fxApply);
+/* 2) on a phone the music plays straight from the file, without the sound-processing chain, unless an effect, the equalizer or the like is on
+   (the visualizer then rests). Turning an effect on later switches the chain on at once. */
+const audLite=matchMedia('(pointer:coarse)');
+function audNeed(){let g=[];try{g=eqArr()}catch(e){}
+ return['uslow','reverb','slowed'].includes(cfg.sfx)||!!cfg.s8d||!!+cfg.bass||!!+cfg.treble||(+cfg.boost||100)!==100||(cfg.eqon&&g.some(v=>+v))||!!cfg.lev||(+cfg.xf||0)>0||['fxrv','fxpt','fxbb'].some(k=>{try{return fxN(k)!==0}catch(e){return false}})}
+let audSkip=false;
+graph=(f=>function(){if(!ctx&&audSkip&&audLite.matches&&!audNeed())return;return f.apply(this,arguments)})(graph);
+/* 3) a track from the internet is loaded whole first and then plays without stops; the next one is loaded while this one plays */
+async function stBlob(src,ms){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),ms||25000);
+ try{const r=await fetch(src,{signal:ac.signal});if(!r.ok)return null;const n=+r.headers.get('content-length')||0;if(n>40*1048576){ac.abort();return null}const b=await r.blob();if(!b.size||b.size>40*1048576)return null;return URL.createObjectURL(b)}
+ catch(e){return null}finally{clearTimeout(tm)}}
+const stOk=t=>t&&t.stream&&!t.radio&&/^https:/.test(t.stream);
+let stTok=0;
+play=(f=>async function(i){const t=queue[i],my=++stTok;
+ if(stOk(t)&&!(pre&&pre.id===t.id)&&!offline()){const tm=setTimeout(()=>{if(my===stTok)toast(tr('Loading…'))},500);const u=await stBlob(t.stream);clearTimeout(tm);
+  if(my!==stTok){if(u)URL.revokeObjectURL(u);return}if(u){if(pre)URL.revokeObjectURL(pre.url);pre={id:t.id,url:u}}}
+ audSkip=true;try{return await f.apply(this,arguments)}finally{audSkip=false}})(play);
+const nextOf=()=>repeat===2?null:uq.length?tracks.find(x=>x.id===uq[0]):queue[upcoming()];
+preload=(f=>function(){const r=f.apply(this,arguments);try{const t=nextOf();if(stOk(t)&&!(pre&&pre.id===t.id)&&!offline())
+ stBlob(t.stream,60000).then(u=>{if(!u)return;if(nextOf()!==t||(pre&&pre.id===t.id)||queue[idx]===t){URL.revokeObjectURL(u);return}if(pre)URL.revokeObjectURL(pre.url);pre={id:t.id,url:u}})}catch(e){}return r})(preload);
 if(fbOn()&&accCur()&&accCur().google)meLoad();
 
 if(fbOn()&&ACC.list.some(a=>a.google))fbInit();
