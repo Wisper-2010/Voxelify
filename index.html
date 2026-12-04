@@ -1125,6 +1125,8 @@ html.lnon.lnoi header h1{min-width:28px;min-height:28px}
 #list .row.rda{box-shadow:inset 0 -3px 0 var(--acc)}
 #list .row.rdlift{position:relative;z-index:5;transition:none;box-shadow:0 10px 28px #0007;background:color-mix(in srgb,var(--panel) 92%,var(--acc));opacity:.96}
 #list .row{-webkit-touch-callout:none}
+.ppl li{padding:0}.ppl .pprow{flex:1;min-width:0;display:block;text-align:start;background:none;box-shadow:none;color:var(--ink);font:inherit;font-size:14px;font-weight:500;padding:10px 12px;border-radius:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.ppl .pprow:active{background:color-mix(in srgb,var(--acc) 22%,transparent)}
 #callui .clin{position:relative;width:100%;height:100%;box-sizing:border-box;padding:14px 14px calc(18px + env(safe-area-inset-bottom,0px));gap:8px}.cltop{display:flex;align-items:center;width:100%;gap:4px}.cltop .g{color:#fff}.clgap{flex:1}.cping{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}.cping.ok{color:#4ade80}.cping.mid{color:#facc15}.cping.bad{color:#f87171}
 .clstage{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}.clwho{display:flex;flex-direction:column;align-items:center;gap:8px}.clico{display:flex;gap:8px;min-height:20px;font-size:18px;opacity:.85}.clspk{display:inline-flex;border-radius:50%}.spk{box-shadow:0 0 0 3px #22c55e,0 0 18px #22c55e99;border-radius:50%;transition:box-shadow .12s}
 .clvids{display:none;flex:1;min-height:0;width:100%;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center}.clstage.vid .clvids{display:flex}.clstage.vid .clwho{flex-direction:row;gap:12px}.clstage.vid #clav{display:none}.clv{flex:1 1 300px;min-width:0;max-width:100%;max-height:100%;border-radius:16px;background:#000;object-fit:contain;cursor:pointer}.clvids{position:relative}.clv{height:100%;flex:1 1 260px}.clv.lc,.clv.ls{position:absolute;bottom:8px;width:min(190px,30%);height:auto;max-height:40%;border:2px solid #fff5;z-index:1}.clv.lc{inset-inline-end:8px}.clv.ls{inset-inline-start:8px}.clv.lc:only-child,.clv.ls:only-child{position:static;width:auto;height:100%;max-height:100%}.clv.mir{transform:scaleX(-1)}.clv.big,.clv.lc.big,.clv.ls.big{position:absolute;inset:0;width:100%;height:100%;max-height:100%;z-index:2}
@@ -8059,6 +8061,9 @@ play=(f=>async function(i){const t=queue[i],my=++stTok;
 const nextOf=()=>repeat===2?null:uq.length?tracks.find(x=>x.id===uq[0]):queue[upcoming()];
 preload=(f=>function(){const r=f.apply(this,arguments);try{const t=nextOf();if(stOk(t)&&!(pre&&pre.id===t.id)&&!offline())
  stBlob(t.stream,60000).then(u=>{if(!u)return;if(nextOf()!==t||(pre&&pre.id===t.id)||queue[idx]===t){URL.revokeObjectURL(u);return}if(pre)URL.revokeObjectURL(pre.url);pre={id:t.id,url:u}})}catch(e){}return r})(preload);
+/* ---------- soundpad: a sound plays when you press its name, with no separate play button ---------- */
+padPopHtml=(f=>function(){return f.apply(this,arguments).replace(/<li><span>([\s\S]*?)<\/span><button class="g" (data-pp[bo]="[^"]*") aria-label="[^"]*">[\s\S]*?<\/button><\/li>/g,'<li><button class="pprow" $2>$1</button></li>')})(padPopHtml);
+padMenu=(f=>function(){const r=f.apply(this,arguments);return Array.isArray(r)?r.filter(x=>!(x&&x.ic==='play')):r})(padMenu);
 if(fbOn()&&accCur()&&accCur().google)meLoad();
 
 if(fbOn()&&ACC.list.some(a=>a.google))fbInit();
