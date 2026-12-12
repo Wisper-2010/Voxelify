@@ -1,0 +1,70 @@
+{
+  "name": "voxelify",
+  "productName": "Voxelify",
+  "version": "1.0.0",
+  "description": "Voxelify: music, rooms, servers and calls",
+  "author": "Wisper",
+  "homepage": "https://wisper-2010.github.io/Voxelify/",
+  "repository": "github:Wisper-2010/Voxelify",
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux"
+  },
+  "dependencies": {
+    "uiohook-napi": "^1.5.4"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "io.github.wisper_2010.voxelify",
+    "npmRebuild": false,
+    "afterPack": "adhoc-sign.js",
+    "productName": "Voxelify",
+    "copyright": "Voxelify",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "preload.js", "pickpre.js", "picker.html", "build/icon.png", "build/tray.png"],
+    "asarUnpack": ["node_modules/uiohook-napi/**"],
+    "fileAssociations": [
+      { "ext": "mp3", "name": "Audio", "description": "Audio file", "role": "Viewer" },
+      { "ext": "ogg", "name": "Audio", "description": "Audio file", "role": "Viewer" },
+      { "ext": "oga", "name": "Audio", "description": "Audio file", "role": "Viewer" },
+      { "ext": "opus", "name": "Audio", "description": "Audio file", "role": "Viewer" },
+      { "ext": "flac", "name": "Audio", "description": "Audio file", "role": "Viewer" },
+      { "ext": "wav", "name": "Audio", "description": "Audio file", "role": "Viewer" },
+      { "ext": "m4a", "name": "Audio", "description": "Audio file", "role": "Viewer" },
+      { "ext": "aac", "name": "Audio", "description": "Audio file", "role": "Viewer" }
+    ],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "build/icon.png" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Voxelify",
+      "artifactName": "Voxelify-Setup-${version}.${ext}"
+    },
+    "mac": {
+      "target": [{ "target": "dmg", "arch": ["x64", "arm64"] }],
+      "category": "public.app-category.music",
+      "icon": "build/icon.png",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Voxelify uses the microphone for voice channels and calls.",
+        "NSCameraUsageDescription": "Voxelify uses the camera for video calls."
+      },
+      "artifactName": "Voxelify-${version}-${arch}.${ext}"
+    },
+    "linux": {
+      "target": [{ "target": "AppImage", "arch": ["x64"] }, { "target": "deb", "arch": ["x64"] }],
+      "category": "AudioVideo",
+      "maintainer": "Voxelify",
+      "icon": "build/icon.png",
+      "artifactName": "Voxelify-${version}-${arch}.${ext}"
+    }
+  }
+}
