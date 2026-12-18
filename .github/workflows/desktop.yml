@@ -1,0 +1,58 @@
+# Builds the Voxelify desktop program for Windows, Mac and Linux and attaches the files to a release.
+# latest.yml / latest-linux.yml next to the files tell installed programs that a new version is out.
+# Runs from the Actions tab (Run workflow, with the release tag) or when a tag named desktop-* is pushed (files go to v1.0.0).
+name: Desktop builds
+
+on:
+  push:
+    tags: ['desktop-*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to attach the files to
+        required: true
+        default: v1.0.0
+      only:
+        description: What to build
+        type: choice
+        options: [all, mac]
+        default: all
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    # macos-15-intel: the Apple silicon queue of GitHub is often full; this machine builds both Mac files too
+    strategy:
+      fail-fast: false
+      matrix:
+        include: >-
+          ${{ fromJSON(inputs.only == 'mac'
+          && '[{"os":"macos-15-intel","target":"--mac","files":"dist/*.dmg"}]'
+          || '[{"os":"windows-latest","target":"--win","files":"dist/*.exe dist/*.blockmap dist/latest.yml"},{"os":"macos-15-intel","target":"--mac","files":"dist/*.dmg"},{"os":"ubuntu-latest","target":"--linux","files":"dist/*.AppImage dist/*.deb dist/latest-linux.yml"}]') }}
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: desktop
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci --no-audit --no-fund
+      # people always see 1.0.0; the hidden build number (1.0.<run number>) grows, so installed programs see an update
+      - run: npm pkg set "vxBuild=1.0.${{ github.run_number }}"
+      - run: npx electron-builder ${{ matrix.target }} --publish never
+      - name: Put the build number into the update files
+        shell: bash
+        run: |
+          for f in dist/latest*.yml; do
+            if [ -f "$f" ]; then sed -i.bak "s/^version: .*/version: 1.0.${{ github.run_number }}/" "$f" && rm -f "$f.bak" && head -1 "$f"; fi
+          done
+      - name: Attach to the release
+        shell: bash
+        run: gh release upload "${{ inputs.tag || 'v1.0.0' }}" ${{ matrix.files }} --clobber --repo "${{ github.repository }}"
