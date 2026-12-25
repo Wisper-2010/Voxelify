@@ -1,0 +1,229 @@
+/* ─── Значки и раскладка для телефона ─── */
+/* #Значки и раскладка для телефона */
+.i {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  vertical-align: -0.14em;
+  pointer-events: none;
+  overflow: visible;
+}
+button {
+  font-variant-emoji: text;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+}
+button.g .i {
+  width: 1.05em;
+  height: 1.05em;
+}
+#pp .i {
+  width: 1.15em;
+  height: 1.15em;
+}
+.sk {
+  gap: 3px;
+}
+.sk .i {
+  width: 1.1em;
+  height: 1.1em;
+}
+.cm .ic {
+  display: inline-flex;
+  width: 1.3em;
+  justify-content: center;
+}
+.cm .ic .i {
+  width: 1.05em;
+  height: 1.05em;
+}
+.wn {
+  color: #ffb347;
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+}
+html,
+body {
+  height: 100%;
+  height: 100dvh;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+:root {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+.tgi {
+  position: static;
+  margin: 14px 6px calc(10px + 4px) auto;
+}
+#toast {
+  max-width: min(92vw, 420px);
+  text-align: center;
+  border-radius: 18px;
+  z-index: 99;
+}
+#now .n,
+.plh .n {
+  min-width: 0;
+}
+.plh .n {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.plh .n b {
+  flex: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.row .n {
+  min-width: 0;
+}
+#tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+@media (max-width: 560px) {
+  header {
+    padding: calc(10px) 8px 6px 12px;
+    gap: 2px;
+  }
+  h1 {
+    font-size: 21px;
+    overflow: hidden;
+  }
+  #add {
+    flex: none;
+    white-space: nowrap;
+  }
+  button.g {
+    padding: 8px;
+    font-size: 19px;
+  }
+  footer {
+    padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  #now {
+    gap: 10px;
+  }
+  #ctl {
+    flex-shrink: 0;
+    gap: 0;
+  }
+  #ctl button.g {
+    padding: 8px 7px;
+  }
+  #skr {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .sk {
+    padding: 5px 8px;
+    font-size: 12.5px;
+  }
+  .row {
+    gap: 9px;
+    padding: 8px 4px;
+  }
+  .row button.g {
+    padding: 8px 6px;
+  }
+  #tabs {
+    margin: 0 10px 8px;
+  }
+  #bar {
+    gap: 6px;
+  }
+}
+@media (max-width: 400px) {
+  h1 {
+    overflow: hidden;
+  }
+  #add {
+    padding: 8px 12px;
+    font-size: 14px;
+    flex: none;
+    white-space: nowrap;
+  }
+  h1 img {
+    width: 30px;
+    height: 30px;
+  }
+  #now {
+    flex-wrap: wrap;
+  }
+  #now .n {
+    flex: 1 1 55%;
+  }
+  #ctl {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+  h1 {
+    font-size: 19px;
+  }
+  .row button.g {
+    padding: 8px 4px;
+  }
+}
+@media (pointer: coarse) {
+  button.g,
+  .sk,
+  #tabs button {
+    min-height: 40px;
+  }
+  input[type='text'],
+  input[type='search'],
+  input:not([type]),
+  textarea,
+  select {
+    font-size: 16px;
+  }
+  .cpf input {
+    font-size: 16px;
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  footer {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  #skr {
+    margin-top: 0;
+  }
+}
+#now {
+  flex-wrap: wrap;
+}
+#skr {
+  margin: 0 auto;
+  flex: 0 1 auto;
+  order: 1;
+}
+#ctl {
+  order: 2;
+}
+#now .n {
+  order: 0;
+}
+#cov {
+  order: -1;
+}
+@media (max-width: 700px) {
+  #skr {
+    order: 3;
+    flex: 1 1 100%;
+    margin-top: 4px;
+  }
+}

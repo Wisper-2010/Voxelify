@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>Voxelify control</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'unsafe-inline'">
+<style>
+/* Полоска «Вами управляет …»: видна всё время, пока друг управляет компьютером */
+html,body{margin:0;height:100%;overflow:hidden;background:transparent;font:600 13px "Segoe UI",system-ui,sans-serif;user-select:none;color:#f3eaff}
+.b{position:absolute;inset:3px;display:flex;align-items:center;gap:9px;padding:0 5px 0 14px;border-radius:999px;background:#1a0a30;border:2px solid #ff4f8b;box-shadow:0 2px 12px #000a}
+i{width:9px;height:9px;border-radius:50%;background:#ff4f8b;flex:none;animation:p 1.2s ease-in-out infinite}@keyframes p{50%{opacity:.3}}
+span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button{border:0;border-radius:999px;background:#ff4f8b;color:#1a0312;font:inherit;font-weight:700;padding:6px 13px;cursor:pointer;flex:none}button:hover{filter:brightness(1.12)}
+</style><body><div class="b"><i></i><span id="t"></span><button id="s"></button></div><script src="ctlui.js"></script>

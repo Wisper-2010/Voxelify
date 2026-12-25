@@ -1,0 +1,1164 @@
+/* ─── Начальный экран, фоны, консоль, студия профиля, рамки ─── */
+/* начальный экран: на телефоне картинка на весь экран; на компьютере стоит посреди ночного неба и растворяется в нём по краям */
+#vxsp {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  background: radial-gradient(ellipse 70% 80% at 50% 62%, #3a1866 0%, #1d1236 45%, #120c22 75%, #0b0716 100%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 13vh;
+  overflow: hidden;
+  transition: opacity 0.45s ease;
+}
+#vxsp::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url(art/splash.png) center/cover no-repeat;
+}
+#vxsp b {
+  position: relative;
+  z-index: 2;
+  font:
+    800 clamp(36px, 8vw, 72px)/1 system-ui,
+    sans-serif;
+  letter-spacing: 0.02em;
+  color: #f1e6ff;
+  text-shadow:
+    0 0 26px #8b5cf6,
+    0 0 4px #c9a6ff;
+}
+#vxsp .vxld {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 7vh;
+  width: min(220px, 50vw);
+  height: 4px;
+  transform: translateX(-50%);
+  border-radius: 4px;
+  background: rgba(241, 230, 255, 0.14);
+  overflow: hidden;
+}
+#vxsp .vxld s {
+  display: block;
+  height: 100%;
+  width: 30%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #8b5cf6, #e3c8ff);
+  box-shadow: 0 0 10px #b07cff;
+  animation: vxld 1.1s ease-in-out infinite;
+}
+@keyframes vxld {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(370%);
+  }
+}
+#vxsp.out {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (min-aspect-ratio: 3/4) {
+  #vxsp::before {
+    left: 50%;
+    right: auto;
+    width: calc(100vh * 0.5625);
+    transform: translateX(-50%);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 24%, #000 76%, transparent);
+  }
+  #vxsp::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.8;
+    background-image:
+      radial-gradient(1.4px 1.4px at 12% 18%, #fff 60%, transparent),
+      radial-gradient(1px 1px at 27% 62%, #e9d8ff 60%, transparent),
+      radial-gradient(1.6px 1.6px at 81% 24%, #fff 60%, transparent),
+      radial-gradient(1px 1px at 68% 71%, #e9d8ff 60%, transparent),
+      radial-gradient(1.2px 1.2px at 40% 35%, #ffe9a8 60%, transparent),
+      radial-gradient(1px 1px at 92% 52%, #fff 60%, transparent);
+    background-size: 260px 200px;
+    animation: vxtw 3s ease-in-out infinite alternate;
+  }
+}
+@keyframes vxtw {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.85;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #vxsp {
+    transition: none;
+  }
+  #vxsp::after,
+  #vxsp .vxld s {
+    animation: none;
+  }
+}
+/* кот на пустых экранах */
+[data-vxm]:not([data-vxm=''])::before {
+  content: '' !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 280px;
+  height: 132px !important;
+  margin: 0 auto 12px !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: var(--vxm) center/contain no-repeat !important;
+}
+[data-vxm='box'] {
+  --vxm: url(art/m/box.png);
+}
+[data-vxm='search'] {
+  --vxm: url(art/m/search.png);
+}
+[data-vxm='sleep'] {
+  --vxm: url(art/m/sleep.png);
+}
+[data-vxm='cable'] {
+  --vxm: url(art/m/cable.png);
+}
+.empty[data-vxm]:has(#emptyadd) {
+  flex-direction: column;
+  align-items: center;
+}
+.chemp[data-vxm]:not([data-vxm='']) > svg.i,
+.chemp[data-vxm]:not([data-vxm='']) > svg.i + br {
+  display: none;
+}
+/* готовые баннеры серверов: на каждой кнопке своя картинка */
+#sslkpb button[style] {
+  background:
+    linear-gradient(rgba(10, 4, 24, 0.45), rgba(10, 4, 24, 0.45)),
+    var(--pb) center/cover;
+  color: #fff;
+  text-shadow: 0 1px 2px #000;
+}
+#sslkpb button[style].on {
+  box-shadow: 0 0 0 2px var(--acc);
+}
+/* голова кота, которая иногда выглядывает */
+button#egg {
+  width: 46px;
+  height: 46px;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 10px #b07cffaa);
+}
+button#egg svg {
+  width: 100%;
+  height: 100%;
+}
+/* один скин интерфейса плюс свой файл CSS */
+.seg[data-k='skin'] button:is([data-v='glass'], [data-v='terminal'], [data-v='pixel'], [data-v='flat']) {
+  display: none;
+}
+/* что нового */
+#vxnew {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(8, 5, 18, 0.72);
+  backdrop-filter: blur(6px);
+  animation: vxnin 0.3s ease;
+}
+#vxnew.out {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+#vxnew .vxnc {
+  position: relative;
+  width: min(420px, 100%);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  padding: 22px 22px 18px;
+  border-radius: 20px;
+  background: linear-gradient(170deg, #2a1650, #151027 70%);
+  color: #f1e6ff;
+  box-shadow:
+    0 0 0 1px #8b5cf655,
+    0 20px 60px #000a,
+    0 0 40px #8b5cf640;
+  text-align: center;
+}
+#vxnew img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  margin: -6px auto 4px;
+  display: block;
+  filter: drop-shadow(0 0 14px #8b5cf6);
+}
+#vxnew h3 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+#vxnew ul {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  text-align: start;
+  display: grid;
+  gap: 8px;
+}
+#vxnew li {
+  position: relative;
+  padding-inline-start: 20px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #e4d6ff;
+}
+#vxnew li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 4px;
+  top: 0.5em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: #b07cff;
+  box-shadow: 0 0 6px #b07cff;
+}
+#vxnew button {
+  min-width: 140px;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 12px;
+  font:
+    700 15px system-ui,
+    sans-serif;
+  color: #fff;
+  background: linear-gradient(90deg, #7c3aed, #a855f7);
+  cursor: pointer;
+}
+@media (max-width: 420px), (max-height: 640px) {
+  #vxnew img {
+    width: 84px;
+    height: 84px;
+  }
+  #vxnew h3 {
+    font-size: 18px;
+  }
+  #vxnew li {
+    font-size: 13px;
+  }
+}
+@keyframes vxnin {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #vxnew {
+    animation: none;
+  }
+}
+/* медали за достижения */
+.bdi:has(image) {
+  background: none !important;
+  box-shadow: none !important;
+}
+.bdi:has(image) svg {
+  width: 100%;
+  height: 100%;
+}
+.bdg.on .bdi:has(image) {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--acc) 60%, transparent));
+}
+/* рамка за приглашение 3 друзей: три кота на кольце */
+.avf.f-ref::before {
+  display: none !important;
+}
+.avf.f-ref::after {
+  content: '';
+  position: absolute;
+  width: calc(var(--k) * 100%);
+  height: calc(var(--k) * 100%);
+  left: calc(50% - var(--k) * 100% * var(--cx));
+  top: calc(50% - var(--k) * 100% * var(--cy));
+  background: var(--fi) center/100% 100% no-repeat;
+  pointer-events: none;
+  z-index: 1;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+.avf.f-ref {
+  --k: 1.812;
+  --cx: 0.4995;
+  --cy: 0.4995;
+  --fi: url(art/f/ref.png);
+}
+/* фоны приложения */
+#vxbg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: #120c22 center/cover no-repeat;
+}
+#vxbg[hidden] {
+  display: none;
+}
+
+/* начальный экран на широких экранах: кот на пластинке над всем городом */
+@media (min-aspect-ratio: 1/1) {
+  #vxsp::before {
+    left: 0;
+    right: 0;
+    width: auto;
+    transform: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+    background: url(art/splash-wide.jpg) center/cover no-repeat;
+  }
+  #vxsp::after {
+    display: none;
+  }
+}
+/* консоль: кто слушает сейчас */
+.adln {
+  margin: 6px 0 14px;
+  padding: 10px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--acc) 10%, transparent);
+  display: grid;
+  gap: 4px;
+}
+.adln h4 {
+  margin: 0 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+.adln .pplr span {
+  display: grid;
+  min-width: 0;
+}
+.adln small.ln {
+  color: var(--acc);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.adln > small.hint {
+  margin-top: 2px;
+}
+/* режим показа */
+#dmc {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2147482500;
+  pointer-events: none;
+}
+#dmb {
+  position: fixed;
+  left: 50%;
+  top: 10px;
+  transform: translateX(-50%);
+  z-index: 2147482501;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: rgba(12, 6, 26, 0.82);
+  color: #f1e6ff;
+  font-size: 12.5px;
+  box-shadow:
+    0 0 0 1.5px var(--acc),
+    0 4px 18px #0008;
+  pointer-events: none;
+}
+#dmb {
+  white-space: nowrap;
+  max-width: calc(100vw - 20px);
+}
+#dmb[hidden] {
+  display: none;
+}
+@media (max-width: 640px) {
+  #dmb span {
+    display: none;
+  }
+}
+#dmb b {
+  color: var(--acc);
+}
+#dmb span {
+  opacity: 0.85;
+}
+/* трек, который плавно едет на новое место, остаётся поверх других */
+#list .row.flmv {
+  position: relative;
+  z-index: 3;
+}
+
+#dmb .dmsnd {
+  font-style: normal;
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: var(--acc);
+  color: #fff;
+}
+#mute:disabled,
+#vl:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+/* студия профиля */
+#pstab {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 2px 0 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+#pstab::-webkit-scrollbar {
+  display: none;
+}
+#pstab .tg {
+  flex: none;
+  white-space: nowrap;
+}
+@media (min-width: 641px) {
+  #pstab .tg svg {
+    display: none;
+  }
+}
+#pstab #psund {
+  position: sticky;
+  inset-inline-end: 0;
+  flex: none;
+  background: var(--panel);
+}
+@media (max-width: 640px) {
+  #pstab .tg {
+    padding: 7px 11px;
+    font-size: 13px;
+  }
+  #pstab .tg:not(.on) span {
+    display: none;
+  }
+}
+/* пять вкладок и кнопка отмены помещаются в одну строку: на компьютере только слова, на телефоне значки */
+#pstab .tg {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 10px;
+  font-size: 13px;
+}
+#pstab .tg svg {
+  width: 16px;
+  height: 16px;
+}
+#psund {
+  margin-inline-start: auto;
+}
+#pstab #psund:disabled {
+  opacity: 1;
+}
+#psund:disabled svg {
+  opacity: 0.35;
+}
+#pedit[data-pstab='me'] .fld[data-psg]:not([data-psg='me']),
+#pedit[data-pstab='look'] .fld[data-psg]:not([data-psg='look']),
+#pedit[data-pstab='name'] .fld[data-psg]:not([data-psg='name']),
+#pedit[data-pstab='stk'] .fld[data-psg]:not([data-psg='stk']),
+#pedit[data-pstab='show'] .fld[data-psg]:not([data-psg='show']) {
+  display: none;
+}
+/* в редакторе карточка прокручивается вместе с полями, а вкладки остаются под рукой */
+#prof.pstudio #pstab {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  margin: 0 0 10px;
+  padding: 6px 0;
+  background: var(--panel);
+}
+.psmg {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+  gap: 8px;
+}
+.psm {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border-radius: 12px;
+  background: var(--hover);
+  border: 2px solid transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.psm svg {
+  width: 40px;
+  height: 40px;
+}
+.psm small {
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: center;
+}
+.psm.on {
+  border-color: var(--acc);
+  background: color-mix(in srgb, var(--acc) 18%, transparent);
+}
+.psm i {
+  position: absolute;
+  top: 4px;
+  inset-inline-end: 6px;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  line-height: 18px;
+  border-radius: 9px;
+  background: var(--acc);
+  color: #fff;
+}
+.psm svg image,
+.pcmd svg image {
+  image-rendering: pixelated;
+}
+.pssn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pssn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+#pssq {
+  margin-top: 10px;
+  width: 100%;
+}
+.pssl {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 260px;
+  overflow-y: auto;
+  margin-top: 6px;
+}
+.pssl button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  border-radius: 10px;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.pssl button:hover {
+  background: var(--hover);
+}
+.pssl span {
+  min-width: 0;
+}
+.pssl b,
+.pssl small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pssl small {
+  color: var(--mute);
+  font-size: 12px;
+}
+.psls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.psl {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--hover);
+}
+.pslw {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0 0 8px;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  min-height: 96px;
+}
+.pslb {
+  display: block;
+  width: 100%;
+  height: 34px;
+  margin-bottom: -18px;
+}
+.pslw .avf {
+  position: relative;
+}
+.pslw small {
+  font-size: 11px;
+  text-align: center;
+  padding: 0 6px;
+}
+.pslnew {
+  justify-content: center;
+  border: 2px dashed color-mix(in srgb, var(--acc) 45%, transparent);
+  border-radius: 14px;
+  padding: 8px;
+}
+.pslnew svg {
+  width: 22px;
+  height: 22px;
+  color: var(--acc);
+}
+.psl .pslx {
+  position: absolute;
+  top: 4px;
+  padding: 3px;
+  min-width: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: #0008;
+}
+.psl .pslx svg {
+  width: 14px;
+  height: 14px;
+}
+.psl .pslx[data-pslsv] {
+  inset-inline-start: 4px;
+}
+.psl .pslx[data-pslrm] {
+  inset-inline-end: 4px;
+}
+/* что показывает карточка */
+.pcshow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 4px;
+  width: 100%;
+}
+.pcmds {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.pcmd {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 64px;
+}
+.pcmd svg {
+  width: 36px;
+  height: 36px;
+  filter: drop-shadow(0 2px 4px #0006);
+}
+.pcmd small {
+  font-size: 10.5px;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--mute);
+}
+.pcsong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 6px 8px 6px 6px;
+  border-radius: 14px;
+  border: 0;
+  background: color-mix(in srgb, var(--acc) 16%, transparent);
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.pcsong.off {
+  cursor: default;
+}
+.pcsv {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #0b0614;
+  color: var(--acc);
+}
+.pcsv svg {
+  width: 22px;
+  height: 22px;
+}
+.pcsong:not(.off):hover .pcsv {
+  animation: pcspin 2.4s linear infinite;
+}
+@keyframes pcspin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.pcst2 {
+  min-width: 0;
+}
+.pcst2 small {
+  display: block;
+  font-size: 10.5px;
+  color: var(--mute);
+}
+.pcst2 b {
+  display: block;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pcst2 i {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--mute);
+}
+.pcsp {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--acc);
+  color: #fff;
+}
+.pcsp svg {
+  width: 14px;
+  height: 14px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pcsong:hover .pcsv {
+    animation: none;
+  }
+}
+/* обложка с картинкой получает на карточке полосу повыше, чтобы её было видно */
+
+/* на карточке аватар остаётся на месте; большой рамке-картинке добавляется только место снизу, чтобы она не закрыла имя */
+.pcin > .avf.f-ref {
+  margin-bottom: 18px;
+}
+/* спрятанный кот выглядывает из-за края списка */
+#egg.eggpk {
+  animation: none;
+  opacity: 1;
+  filter: none;
+  overflow: hidden;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  z-index: 3;
+  cursor: pointer;
+  box-shadow: none;
+}
+#egg.eggpk .eggi {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.45s cubic-bezier(0.3, 1.35, 0.5, 1);
+  filter: drop-shadow(0 0 8px #b07cffaa);
+}
+#egg.eggpk .eggi svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 90%;
+}
+#egg.eggpk.up .eggi svg {
+  animation: eggw 1.3s ease-in-out infinite;
+}
+@keyframes eggw {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+#egg.eggpk[data-side='b'] .eggi {
+  transform: translateY(100%);
+}
+#egg.eggpk[data-side='b'].up .eggi {
+  transform: translateY(26%);
+}
+#egg.eggpk[data-side='t'] .eggi {
+  transform: rotate(180deg) translateY(100%);
+}
+#egg.eggpk[data-side='t'].up .eggi {
+  transform: rotate(180deg) translateY(26%);
+}
+#egg.eggpk[data-side='l'] .eggi {
+  transform: rotate(90deg) translateY(100%);
+}
+#egg.eggpk[data-side='l'].up .eggi {
+  transform: rotate(90deg) translateY(26%);
+}
+#egg.eggpk[data-side='r'] .eggi {
+  transform: rotate(-90deg) translateY(100%);
+}
+#egg.eggpk[data-side='r'].up .eggi {
+  transform: rotate(-90deg) translateY(26%);
+}
+@media (prefers-reduced-motion: reduce) {
+  #egg.eggpk .eggi {
+    transition: none;
+  }
+  #egg.eggpk.up .eggi svg {
+    animation: none;
+  }
+} /* обложки: остался только кот с пластинкой, поэтому их настройки скрыты (и цвет куба в редакторе трека) */
+h3.sgh:has(+ .fld > .seg[data-k='cube']),
+.fld:has(> .seg[data-k='cube']),
+.fld:has(> .seg[data-k='cstyle']),
+.tcb .rb:has(#tcub) {
+  display: none !important;
+} /* рамка основателя: картинка вокруг аватара, её круглое отверстие ложится на аватар */
+.avf.f-founder::before {
+  display: none !important;
+}
+.avf.f-founder.f-founder::after {
+  content: '';
+  position: absolute;
+  width: calc(var(--k) * 100%);
+  height: calc(var(--k) * 100%);
+  left: calc(50% - var(--k) * 100% * var(--cx));
+  top: calc(50% - var(--k) * 100% * var(--cy));
+  transform: none;
+  clip-path: none;
+  background: var(--fi) center/100% 100% no-repeat;
+  pointer-events: none;
+  z-index: 1;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+.avf.f-founder {
+  --k: 2.052;
+  --cx: 0.5011;
+  --cy: 0.6017;
+  --fi: url(art/f/founder.png);
+}
+.pcin > .avf.f-founder {
+  margin-bottom: 18px;
+}
+.rwd > .avf.f-founder {
+  transform: scale(0.7);
+  margin: 16px 0 6px;
+}
+.pcmd.fdmd svg {
+  filter: drop-shadow(0 0 6px #ffb30088);
+}
+/* ещё два фона: ночное шоссе в стиле синтвейв и дождливая улица киберпанка */
+
+#vwseg {
+  flex-wrap: wrap;
+}
+/* любимые треки: ровная сетка обложек одного размера */
+.pinl.stk.neat {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 14px 12px;
+  padding: 6px 2px 4px;
+}
+.pinl.stk.neat .pinc {
+  width: 100%;
+  max-width: none;
+  transform: none;
+}
+.pinl.stk.neat .pinc:hover,
+.pinl.stk.neat .pinc.cur {
+  transform: translateY(-2px);
+}
+.pinl.stk.neat .pinc:active {
+  transform: scale(0.97);
+}
+.pinl.stk.neat .pinp {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 6px 16px #0005;
+}
+.pinl.stk.neat .pinp::after {
+  display: none;
+}
+.pinl.stk.neat .pinp > img,
+.pinl.stk.neat .pinp > svg {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 16px !important;
+  object-fit: cover;
+}
+.pinl.stk.neat .pint b {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pinl.stk.neat .pinx {
+  top: -6px;
+  right: 0;
+}
+.pinl.stk.neat .trkp {
+  top: auto;
+  bottom: 40px;
+}
+/* ещё восемь фонов */
+
+/* движущийся слой над картинкой и очень медленный дрейф самой картинки */
+#vxfx {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+#vxfx[hidden] {
+  display: none;
+}
+#vxbg,
+#vxfx {
+  transition: translate 0.9s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+#vxbg.vkb {
+  animation: vxkb 48s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes vxkb {
+  0% {
+    transform: scale(1.04) translate(0, 0);
+  }
+  50% {
+    transform: scale(1.1) translate(-1.8%, -1.2%);
+  }
+  100% {
+    transform: scale(1.07) translate(1.4%, -0.6%);
+  }
+}
+html.saver #vxbg.vkb {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  #vxbg.vkb {
+    animation: none;
+  }
+}
+/* окно выбора: маленькие картинки вместо слов */
+#vwseg {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#vwseg button {
+  position: relative;
+  aspect-ratio: 3/2;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: #1a0f2e center/cover no-repeat;
+  border: 2px solid transparent;
+  font-size: 11.5px;
+  line-height: 1.2;
+}
+#vwseg button > span {
+  width: 100%;
+  padding: 12px 4px 4px;
+  background: linear-gradient(transparent, #000b);
+  color: #fff;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#vwseg button.on {
+  border-color: var(--acc);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--acc) 40%, transparent);
+}
+#vwseg button[data-v=''] {
+  align-items: center;
+}
+#vwseg button[data-v=''] > span {
+  background: none;
+  color: var(--ink);
+  padding: 4px;
+}
+
+/* собственный цвет карточки */
+.pcard.cbg {
+  background: color-mix(in srgb, var(--cbg) 34%, #0c0618);
+}
+.dot.cbgauto {
+  background: conic-gradient(from 45deg, #8b5cf6, #2563eb, #ec4899, #8b5cf6);
+}
+/* обложки-картинки сохраняют свои пропорции: картинка видна целиком и на телефоне, и на широком экране */
+
+/* платные публичные серверы: окно публикации и метки каталога */
+.sspubst {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--acc);
+  background: color-mix(in srgb, var(--acc) 10%, transparent);
+  margin: 6px 0;
+}
+.sspubst b {
+  display: block;
+}
+.sspubst small {
+  color: var(--mute);
+  display: block;
+  margin: 2px 0 8px;
+}
+.sptags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.sptags input {
+  flex: 1;
+  min-width: 140px;
+}
+#svpubdb .chip,
+#svcatb .chip {
+  border: 1px solid color-mix(in srgb, var(--acc) 50%, transparent);
+  background: color-mix(in srgb, var(--acc) 14%, transparent);
+  color: var(--ink);
+  border-radius: 99px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.spplans {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.spplans .tg {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 12px;
+  text-align: start;
+}
+.spplans small {
+  color: inherit;
+  opacity: 0.8;
+}
+.sphint {
+  margin: 10px 0 0;
+  text-align: center;
+}
+.sppay {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.sppay p {
+  margin: 0 0 6px;
+}
+.spcode {
+  font:
+    800 22px/1.2 ui-monospace,
+    monospace;
+  letter-spacing: 0.12em;
+  user-select: all;
+}
+#spgo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: var(--acc);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+}
+.svctg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.svcc .svctg {
+  justify-content: center;
+  margin: 4px 0 8px;
+}
+.svcm {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  justify-content: center;
+  color: var(--mute);
+  font-size: 12px;
+}
+.svcm svg {
+  width: 14px;
+  height: 14px;
+}

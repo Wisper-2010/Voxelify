@@ -1,0 +1,131 @@
+/* ─── Вкладки настроек, окно подтверждения, установка как приложение ─── */
+/* Окно «Настройки»: управление и справка. Всё остальное — в профиле, файл 68 */
+function setTab(t) {
+  [...$('stabs').children].forEach(x => x.classList.toggle('on', x.dataset.tab === t));
+  $('pctl').hidden = t !== 'ctl';
+  $('phelp').hidden = t !== 'help';
+  if (t === 'help') helpDraw();
+  else micEarDraw();
+  $('sbody').scrollTop = 0;
+}
+$('stabs').onclick = e => {
+  const b = e.target.closest('button[data-tab]');
+  if (b) setTab(b.dataset.tab);
+};
+applyLook();
+/* Собственное окно подтверждения: confirm() молча не работает во встроенных рамках браузера */
+let askFn = null;
+let askNo = null;
+function hideAnim(el) {
+  if (el.hidden) return;
+  el.classList.add('out');
+  clearTimeout(el._ht);
+  el._ht = setTimeout(
+    () => {
+      el.hidden = true;
+      el.classList.remove('out');
+    },
+    matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 190
+  );
+}
+function showAnim(el) {
+  clearTimeout(el._ht);
+  el.classList.remove('out');
+  el.hidden = false;
+}
+function ask(msg, fn, ok, warn, no, chk) {
+  askFn = fn;
+  askNo = no || null;
+  $('askck').checked = false;
+  $('askc').hidden = !chk;
+  $('askm').innerHTML = (warn ? ico('warn', 'wn') + ' ' : '') + esc(tr(msg));
+  $('asky').textContent = tr(ok || 'Delete');
+  showAnim($('ask'));
+  $('asky').focus();
+}
+$('askn').onclick = () => {
+  hideAnim($('ask'));
+  askFn = null;
+  const f = askNo;
+  askNo = null;
+  f && f();
+};
+$('asky').onclick = () => {
+  hideAnim($('ask'));
+  const f = askFn;
+  askFn = null;
+  askNo = null;
+  f && f();
+};
+$('ask').onclick = e => {
+  if (e.target === $('ask')) $('askn').click();
+};
+/* #Enter и Esc в окнах */
+/* В окне «Да / Нет» Enter всегда «Да», Esc всегда «Нет», где бы ни стояло выделение (на «Нет», выбранном клавишей Tab, Enter нажмёт «Нет») */
+addEventListener(
+  'keydown',
+  e => {
+    const k = $('ask');
+    if (k.hidden || k.classList.contains('out') || (e.key !== 'Enter' && e.key !== 'Escape') || e.isComposing) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (e.repeat) return;
+    $(e.key === 'Escape' || document.activeElement === $('askn') ? 'askn' : 'asky').click();
+  },
+  true
+);
+/* самое верхнее окно на экране, если внизу у него есть «Отменить» и главная кнопка */
+function topDlg() {
+  let el = document.elementFromPoint(innerWidth / 2, innerHeight / 2);
+  while (el && el.parentElement && el.parentElement !== document.body) el = el.parentElement;
+  if (!el || el.parentElement !== document.body || el.classList.contains('out')) return null;
+  const r = [...el.querySelectorAll('.set-actions')].filter(x => x.getClientRects().length && x.querySelector('.cancel')).pop();
+  return r && { el, no: r.querySelector('.cancel'), ok: r.querySelector('button:not(.cancel)') };
+}
+/* Остальные окна с «Отменить»: Enter — главная кнопка, Esc — «Отменить». Срабатывает последним, если клавишу никто не занял. Публикацию и чужой запрос музыки Enter сам не подтверждает */
+addEventListener('keydown', e => {
+  if ((e.key !== 'Enter' && e.key !== 'Escape') || e.defaultPrevented || e.isComposing || e.repeat) return;
+  if (e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
+  const d = topDlg(),
+    t = e.target;
+  if (!d) return;
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    d.no.click();
+    return;
+  }
+  if (!d.ok || d.ok.disabled || d.ok.matches('#uplgo,#fopub,[data-mq]')) return;
+  if (d.el.contains(t) && t.closest('button,a,summary,textarea,select,form,[contenteditable]')) return;
+  e.preventDefault();
+  d.ok.click();
+});
+/* Установка как приложение: Chrome присылает beforeinstallprompt; в iOS Safari такого события нет, поэтому показываем подсказку */
+let dip = null;
+const standalone =
+  ['standalone', 'fullscreen', 'minimal-ui'].some(m => matchMedia(`(display-mode: ${m})`).matches) || navigator.standalone;
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const showInstall = () => {
+  $('appfld').hidden = standalone || !(dip || isIOS);
+};
+addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  dip = e;
+  $('inst').hidden = false;
+  showInstall();
+});
+addEventListener('appinstalled', () => {
+  dip = null;
+  $('appfld').hidden = true;
+});
+$('inst').onclick = async () => {
+  if (!dip) return;
+  dip.prompt();
+  await dip.userChoice;
+  dip = null;
+  $('inst').hidden = true;
+  showInstall();
+};
+if (isIOS && !standalone) {
+  $('ioshint').hidden = false;
+  showInstall();
+}

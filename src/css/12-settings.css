@@ -1,0 +1,311 @@
+/* ─── Настройки в профиле: список разделов и страницы ─── */
+#setsrc {
+  display: none;
+}
+#pstbk {
+  margin-inline-start: -8px;
+}
+/* окно не прыгает по высоте при переходе между страницами */
+#profsheet {
+  height: min(92%, 860px);
+}
+/* страница выезжает сбоку: без этого на миг появлялась нижняя полоса прокрутки */
+#profb {
+  overflow-x: hidden;
+}
+#profsheet .sh h2 {
+  margin: 0;
+}
+#profsheet .sh {
+  margin-bottom: 12px;
+}
+#pstund {
+  display: flex;
+  align-items: center;
+}
+#pstund[hidden] {
+  display: none;
+}
+#pstund button {
+  font-size: 17px;
+}
+#pstund #reset {
+  font-size: 14px;
+}
+/* пустая строка «Аккаунт», когда входа ещё нет */
+.stpg > .fld:has(> #psacc.vxhh) {
+  display: none;
+}
+/* группа строк, как в списке настроек телефона */
+.stgr {
+  margin: 0 0 12px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+#prof .strow,
+#set .strow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 16px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  font-weight: 500;
+  text-align: start;
+  transition: background 0.15s;
+}
+.strow + .strow {
+  border-top: 1px solid color-mix(in srgb, var(--ink) 6%, transparent) !important;
+}
+#prof .strow:hover,
+#set .strow:hover {
+  background: color-mix(in srgb, var(--acc) 14%, transparent);
+}
+.sti {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  font-size: 17px;
+  color: var(--acc);
+  background: color-mix(in srgb, var(--acc) 16%, transparent);
+}
+.strow b {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 15px;
+}
+.strow em {
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-style: normal;
+  font-size: 14px;
+  color: var(--acc);
+}
+.stc {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--acc);
+  box-shadow: 0 0 10px var(--acc);
+}
+/* страница: каждое поле — своя карточка с цветным заголовком */
+.stpg {
+  animation: stin 0.2s ease-out;
+}
+@keyframes stin {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stpg {
+    animation: none;
+  }
+}
+#profb .stpg > .fld,
+#profb .stpg > #vwadj,
+#pctl > .fld {
+  margin: 0 0 12px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+.stpg > .fld > span:first-child,
+#pctl > .fld > span:first-child {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--acc);
+}
+/* на узком экране ползунок занимает свою строку */
+#profb .stpg .rb.nm {
+  flex-wrap: wrap;
+}
+#profb .stpg .rb.nm input[type='range'] {
+  flex: 1 1 170px;
+  min-width: 150px;
+}
+#lnsw,
+#uisw {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#pctl {
+  padding-top: 14px;
+}
+/* переключатель справа */
+#prof .stsw {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 40px;
+  padding: 4px 0;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--ink) !important;
+  font-weight: 500;
+  text-align: start;
+}
+.stsw::after {
+  content: '';
+  flex: none;
+  width: 42px;
+  height: 24px;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle, #fff 0 8px, transparent 8.6px) 0 50% / 24px 24px no-repeat,
+    color-mix(in srgb, var(--ink) 24%, transparent);
+  transition:
+    background-position 0.18s,
+    background-color 0.18s;
+}
+.stsw.on::after {
+  background-position: 100% 50%;
+  background-color: var(--acc);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--acc) 55%, transparent);
+}
+[dir='rtl'] .stsw:not(.on)::after {
+  background-position: 100% 50%;
+}
+[dir='rtl'] .stsw.on::after {
+  background-position: 0 50%;
+}
+/* языки списком: флаг и название */
+.stpg .seg[data-k='lang'] {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  background: none;
+}
+#prof .stpg .seg[data-k='lang'] button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  min-height: 46px;
+  padding: 6px 12px;
+  border-radius: 12px;
+}
+.stpg .seg[data-k='lang'] button::after {
+  content: attr(title);
+}
+/* что слушает другой человек: нажать и послушать */
+.publn {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.publn .lnplay {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px 8px 8px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--acc) 14%, transparent);
+  color: var(--ink);
+  text-align: start;
+}
+.publn .lnplay:hover {
+  background: color-mix(in srgb, var(--acc) 26%, transparent);
+}
+.lnplay img,
+.lnplay i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  font-size: 20px;
+  color: var(--acc);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.lnplay span {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+.lnplay span > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-style: normal;
+}
+.lnplay small {
+  color: var(--acc);
+  font-size: 12px;
+}
+.lnplay em {
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--mute);
+}
+.lnplay > svg {
+  flex: none;
+  font-size: 20px;
+  color: var(--acc);
+}
+small.ln {
+  cursor: pointer;
+}
+/* значок «Помощник проекта» */
+.rbadge.helper {
+  font-size: 21px;
+  filter: drop-shadow(0 0 5px #3dffb0);
+}
+/* режим машины: живой фон приложения поднимается над остальным и виден за кнопками */
+html.caron #vxbg,
+html.caron #vxsc {
+  z-index: 149;
+}
+html.caron:has(#vxbg:not([hidden])) #car {
+  background: linear-gradient(rgba(6, 4, 12, 0.35), rgba(6, 4, 12, 0.68));
+}
+html.caron #car :is(#carn, #cara) {
+  text-shadow: 0 2px 10px #000;
+}
+/* «Авто» у цвета контура и интерфейса: надпись видна и на включённой кнопке */
+#prof #lnauto.on,
+#prof #uiauto.on {
+  color: var(--on);
+}
+/* длинные подписи в карточке профиля на узком телефоне */
+@media (max-width: 420px) {
+  .pcst span {
+    font-size: 9px;
+  }
+}
+/* порог чувствительности на полоске громкости: пока голос левее черты, вас не слышно */
+.volm {
+  position: relative;
+}
+#volg {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 3px;
+  margin-inline-start: -1px;
+  border-radius: 2px;
+  background: var(--ink);
+}
