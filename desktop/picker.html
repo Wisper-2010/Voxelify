@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Voxelify</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style>
+html,body{margin:0;background:#120626;color:#f3e9ff;font:14px system-ui,sans-serif}
+h1{font-size:16px;margin:14px 16px 6px;text-shadow:0 0 10px #b040ff}
+.tabs{display:flex;gap:6px;margin:0 16px 10px}
+.tabs button,.bar button{background:#2a1340;color:#f3e9ff;border:1px solid #5b2a8a;border-radius:10px;padding:6px 12px;cursor:pointer}
+.tabs button.on{background:#b040ff;border-color:#b040ff;box-shadow:0 0 10px #b040ff}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;padding:0 16px;max-height:calc(100vh - 140px);overflow:auto}
+.s{background:#1d0b33;border:1px solid #3c1d5e;border-radius:12px;padding:8px;cursor:pointer;text-align:center}
+.s:hover,.s.on{border-color:#ff4fd8;box-shadow:0 0 12px #ff4fd8}
+.s img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:8px}
+.s span{display:block;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;background:#160830;border-top:1px solid #3c1d5e}
+.bar label{display:flex;gap:6px;align-items:center}
+#ok{background:#ff4fd8;border-color:#ff4fd8;color:#1a0420;font-weight:700}
+#ok:disabled{opacity:.4}
+</style></head>
+<body>
+<h1 id="t"></h1>
+<div class="tabs"><button data-k="screen" class="on" id="ts"></button><button data-k="window" id="tw"></button></div>
+<div id="g"></div>
+<div class="bar"><label><input type="checkbox" id="au" checked> <span id="al"></span></label><span><button id="no"></button> <button id="ok" disabled></button></span></div>
+<script>
+const L={ru:['Что показать','Экраны','Окна','Звук компьютера','Отмена','Показать'],en:['What to share','Screens','Windows','Computer sound','Cancel','Share']};
+let S=[],k='screen',pick='';
+window.vxPick.onSources((list,lang)=>{S=list;const t=L[lang]||L.en;['t','ts','tw','al','no','ok'].forEach((id,i)=>{document.getElementById(id).textContent=t[i]});draw()});
+function draw(){const g=document.getElementById('g');g.innerHTML='';for(const s of S.filter(x=>x.id.startsWith(k))){const d=document.createElement('div');d.className='s'+(s.id===pick?' on':'');
+ const i=document.createElement('img');i.src=s.thumb;const n=document.createElement('span');n.textContent=s.name;d.append(i,n);d.onclick=()=>{pick=s.id;draw()};d.ondblclick=()=>{pick=s.id;go()};g.appendChild(d)}
+ document.getElementById('ok').disabled=!pick}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{k=b.dataset.k;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));draw()});
+function go(){if(pick)window.vxPick.choose(pick,document.getElementById('au').checked)}
+document.getElementById('ok').onclick=go;
+document.getElementById('no').onclick=()=>window.vxPick.choose('',false);
+addEventListener('keydown',e=>{if(e.key==='Escape')window.vxPick.choose('',false);if(e.key==='Enter')go()});
+</script>
+</body></html>

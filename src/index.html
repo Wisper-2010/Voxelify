@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Voxelify</title>
+<meta property="og:title" content="Voxelify">
+<meta property="og:image" content="https://wisper-2010.github.io/Voxelify/art/og.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#14051f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Voxelify">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* @стили */
+</style></head><body>
+<div id="vxsp" aria-hidden="true"><b>Voxelify</b><i class="vxld"><s></s></i></div>
+<div id="bgl" aria-hidden="true"></div>
+<header><h1><span id="logo"></span><span class="tt">Voxelify</span></h1>
+<button id="add" aria-label="Add files"><i data-i="plus"></i> <span class="al">Add files</span></button><button class="g" id="addf" aria-label="Add a folder"><i data-i="folder"></i></button><button class="g" id="albb" aria-label="Albums"><i data-i="disc"></i></button><button class="g" id="onb" aria-label="Search the internet"><i data-i="globe"></i></button><button class="g" id="meb" aria-label="Profile"></button><button class="g" id="gear" aria-label="Settings"><i data-i="gear"></i></button>
+<input type="file" id="fold" multiple webkitdirectory hidden><input type="file" id="file" multiple accept="audio/*,video/*,.mkv,.avi,.mov,.flv,.ts,.mts,.m2ts,.3gp,.wmv,.mp3,.mp4,.m4a,.wav,.ogg,.flac,.aac,.lrc,.txt,.voxelify" hidden></header>
+<input id="q" type="search" placeholder="Search title, artist, album, lyrics" aria-label="Search" list="rs" autocomplete="off"><datalist id="rs"></datalist>
+<div id="tbar"><div class="seg" id="tabs"><button data-t="all" class="on">All</button><button data-t="disc">For you</button><button data-t="fav">Favorites</button></div><div class="seg" id="srtw"><button id="srt" aria-label="Sort"><i data-i="sort"></i></button></div></div>
+<div id="togbar" role="button" tabindex="0" hidden></div><div id="focbar" role="button" tabindex="0" hidden></div><div id="cnt" class="hint" hidden></div>
+<div id="ppl" hidden></div><div id="ctres" hidden></div><div id="list" role="list"></div>
+<footer id="ft">
+<div id="fphead"><button class="g" id="fpx" aria-label="Close player"><i data-i="chev"></i></button><span>Now playing</span><span class="sp"></span><button class="g" id="fppip" aria-label="Mini player"><i data-i="pip"></i></button><button class="g" id="fpcar" aria-label="Car mode"><i data-i="car"></i></button></div><div id="mprog" aria-hidden="true"><i></i></div>
+<canvas id="viz" height="44" aria-hidden="true"></canvas>
+<div id="now"><span id="cov"></span><div class="n"><b id="nt">Nothing playing</b><small id="ns">Pick a track from the list</small><small id="ml" class="ml"></small></div>
+<div id="skr"><button class="g sk" data-s="-10" aria-label="Back 10 seconds"><i data-i="rew"></i><span>10</span></button><button class="g sk" data-s="-5" aria-label="Back 5 seconds" hidden><i data-i="rew"></i><span>5</span></button><button class="g sk" data-s="5" aria-label="Forward 5 seconds" hidden><span>5</span><i data-i="fwd"></i></button><button class="g sk" data-s="10" aria-label="Forward 10 seconds"><span>10</span><i data-i="fwd"></i></button></div>
+<div id="ctl"><button class="g" id="sh" aria-label="Shuffle"><i data-i="shuffle"></i></button><button class="g" id="pv" aria-label="Previous"><i data-i="prev"></i></button>
+<button id="pp" aria-label="Play"><i data-i="play"></i></button><button class="g" id="nx" aria-label="Next"><i data-i="next"></i></button><button class="g" id="rp" aria-label="Repeat"><i data-i="repeat"></i></button></div></div>
+<div id="bar"><span id="cur">0:00</span><input type="range" id="seek" value="0" max="0" step="0.1" aria-label="Seek"><span id="dur">0:00</span></div>
+<div id="vol"><button class="g" id="mute" aria-label="Mute"><i data-i="vol"></i></button><input type="range" id="vl" min="0" max="1" step="0.01" aria-label="Volume"><button class="g" id="spd" aria-label="Speed">1×</button><button class="g" id="savb" aria-label="Save to library" hidden><i data-i="heart"></i></button><button class="g" id="eqb" aria-label="Sound"><i data-i="sliders"></i></button><button class="g" id="qb" aria-label="Queue"><i data-i="queue"></i></button><button class="g" id="lyb" aria-label="Lyrics"><i data-i="note"></i></button><button class="g" id="slp" aria-label="Sleep timer"><i data-i="moon"></i></button></div>
+</footer>
+<div id="set" hidden><div id="sheet" role="dialog" aria-label="Settings"><div class="sh"><button class="g" id="setbk" aria-label="Back" hidden><i data-i="back"></i></button><h2 id="sett">Settings</h2><button class="g" id="setx" aria-label="Close"><i data-i="x"></i></button></div><div class="seg" id="stabs"><button data-tab="sys" class="on">System settings</button><button data-tab="bg">Background</button><button data-tab="ctl">Controls</button><button data-tab="help">Help</button></div><div id="sbody"><div id="pctl"></div><div id="pbg" hidden></div><div id="psys" hidden><div id="psysl"></div></div><div id="phelp" hidden></div></div></div></div>
+<!-- поля настроек; файл 68 раскладывает их по страницам профиля и окна «Настройки» -->
+<div id="setsrc" hidden>
+<div id="pgen">
+<div class="fld" id="appfld" hidden><span>App</span><button id="inst" hidden>Install app</button><p id="ioshint" class="hint" hidden>On iPhone: tap Share, then “Add to Home Screen”.</p></div>
+<div class="fld"><span>Language</span><div class="seg" data-k="lang"></div></div>
+<div class="fld"><span>Volume boost:</span><div class="rb nm"><input type="range" id="boost" min="0" max="1000" step="5" aria-label="Boost"><input type="number" id="boostn" class="num" min="0" max="1000" step="1" inputmode="decimal" aria-label="Boost"><span>%</span><button id="boostmax" class="tg">Max</button></div><small class="hint">(above 100% may distort)</small></div>
+<div class="fld"><span>Bass:</span><div class="rb nm"><input type="range" id="bass" min="-20" max="20" step="1" aria-label="Bass:"><input type="number" id="bassn" class="num" min="-20" max="20" step="0.5" inputmode="decimal" aria-label="Bass:"><span>dB</span></div></div>
+<div class="fld"><span>Frequencies:</span><div class="rb nm"><input type="range" id="treble" min="-20" max="20" step="1" aria-label="Frequencies:"><input type="number" id="treblen" class="num" min="-20" max="20" step="0.5" inputmode="decimal" aria-label="Frequencies:"><span>dB</span></div></div>
+<div class="fld"><span>UI sounds</span><div class="seg" data-k="ui"><button data-v="voxel">Voxel</button><button data-v="wood">Wood</button><button data-v="stone">Stone</button><button data-v="metal">Metal</button><button data-v="soft">Soft</button><button data-v="pixel">Pixel</button><button data-v="glass">Glass</button><button data-v="custom">Custom</button><button data-v="off">Off</button></div><div class="rb"><button id="uipick" class="tg" hidden>Choose sound</button><button id="uitest" class="tg">Test</button></div><small class="hint">Quieter while music plays</small><input type="file" id="uifile" accept="audio/*" hidden></div>
+<div class="fld"><span>Battery saver</span><div class="seg" data-k="saver"><button data-v="auto">Auto</button><button data-v="on">On</button><button data-v="off">Off</button></div><small class="hint">Pauses animated backgrounds, the visualizer, the neon cursor and the glow. “Auto” turns it on when the battery is below 20% and not charging.</small></div><div class="fld"><span>Privacy</span><div class="seg" data-k="track"><button data-v="all">Remember what I listen to</button><button data-v="nolisten">Don't track listening</button><button data-v="none">Don't track anything</button></div><small class="hint">Everything stays on this device. Voxelify sends nothing to anyone.</small><small class="hint">“Don't track listening” keeps no listening history or statistics. “Don't track anything” also forgets recent searches.</small><div class="rb privb"><button id="blkbt" class="tg">Blocked people</button><button id="delhist" class="tg">Delete listening history</button><button id="delall" class="tg danger">Delete all data</button></div><small class="hint appv">Voxelify v1.0.0</small></div>
+<div class="fld"><span>Recommendations</span><div class="rb"><button id="genb" class="tg">Change genres</button></div></div>
+<div class="fld"><span>Statistics</span><div class="stats" id="stats"></div><button id="wrb" class="tg wrbtn"><i data-i="spark"></i> My year in music</button></div>
+<div class="fld"><span>Backup</span><div class="rb"><button id="bexp" class="tg">Export backup</button><button id="bimp" class="tg">Import backup</button></div><div class="rb"><button id="bsend" class="tg"><i data-i="ext"></i> Send to another device</button></div><small class="hint">Saves the whole library (music, playlists, favorites, history, settings) to one file. Open it on the other device with “Import backup”.</small><input type="file" id="bfile" hidden></div>
+</div>
+<div id="plook" hidden>
+<div class="fld" id="scopefld" hidden><span>Look of this track</span><div class="seg" id="scopeseg"><button data-s="global">Same as everywhere</button><button data-s="track">Own look</button></div><small id="scn" class="hint"></small></div>
+<button class="sgh stt" id="sttog" aria-expanded="false" aria-controls="stbox">Ready-made styles<i data-i="chev"></i></button><div id="stbox" hidden><div class="rb stcats" id="stcats"></div><small class="hint" id="stcnt"></small><div class="presets" id="presets"></div></div><div class="rb stcode"><button id="stcopy" class="tg">Copy my style</button><button id="stpaste" class="tg">Paste a style</button></div>
+<h3 class="sgh">Colors</h3>
+<div class="fld"><span>Neon color</span><div class="sws"><div id="sw"></div><button class="cdot" id="accp" aria-label="Custom color"></button></div><input type="range" id="hue" min="0" max="360" aria-label="Hue"><div class="rb"><button id="rbow" aria-pressed="false"><i data-i="rainbow"></i> Rainbow</button><input type="range" id="rspd" min="3" max="60" aria-label="Rainbow speed"></div><div class="seg nfxseg" data-k="nfx"><button data-v="">No effect</button><button data-v="frost">Frost</button><button data-v="fire">Fire</button><button data-v="beat">To the beat</button></div></div>
+<div class="fld"><span>Background color</span><div class="sws"><div id="bgsw"></div><button class="cdot" id="bgp" aria-label="Custom color"></button></div></div>
+<div class="fld"><span>Glow</span><input type="range" id="glow" min="0" max="100" aria-label="Glow strength"></div>
+<div class="fld"><span>Name and icon</span><div class="seg" data-k="lshim"><button data-v="def">Default</button><button data-v="shim">Shimmer</button><button data-v="one">Neon color</button><button data-v="col">My color</button></div><div id="lcolw" hidden><input type="color" id="lcolin" aria-label="My color"></div></div><div class="fld"><span>Icon</span><div class="seg" data-k="lico"><button data-v="on">Show</button><button data-v="off">Hide</button></div></div><div class="fld"><span>Name</span><div class="seg" data-k="lname"><button data-v="on">Show</button><button data-v="off">Hide</button></div></div>
+<div class="fld"><span>Theme</span><div class="seg" data-k="theme"><button data-v="dark">Dark</button><button data-v="light">Light</button></div></div>
+<h3 class="sgh">Covers</h3>
+<div class="fld"><span>Cover color</span><div class="seg" data-k="cube"><button data-v="track">Unique per track</button><button data-v="accent">Match neon</button><button data-v="custom">Own color</button></div><button class="cdot" id="cubep" aria-label="Cube color"></button></div>
+<div class="fld"><span>Covers without a picture</span><div class="seg" data-k="cstyle"><button data-v="vinyl">Vinyl record</button><button data-v="cube">Cube</button><button data-v="grad">Gradient with letters</button></div></div>
+<div class="fld"><span>Visualizer</span><div class="seg" data-k="viz"><button data-v="cubes">Cubes</button><button data-v="bars">Bars</button><button data-v="wave">Wave</button><button data-v="mirror">Mirror</button><button data-v="peaks">Peaks</button><button data-v="ribbon">Ribbon</button><button data-v="dots">Dots</button><button data-v="off">Off</button></div><div class="rb nm"><span>Visualizer height</span><input type="range" id="vzh" min="24" max="120" step="4" aria-label="Visualizer height"></div><div class="rb nm"><span>Sensitivity</span><input type="range" id="vzs" min="50" max="200" step="5" aria-label="Sensitivity"></div></div>
+<h3 class="sgh">Buttons</h3>
+<div class="fld"><span>Button shape</span><div class="seg" data-k="bshape"><button data-v="round">Round</button><button data-v="soft">Rounded</button><button data-v="square">Square</button></div></div>
+<div class="fld"><span>Interface size</span><div class="seg" data-k="uisz"><button data-v="s">Small</button><button data-v="m">Medium</button><button data-v="l">Big</button></div></div>
+<div class="fld"><span>Button size</span><div class="seg" data-k="bsize"><button data-v="s">Compact</button><button data-v="m">Normal</button><button data-v="l">Large</button></div></div>
+<div class="fld"><span>Play button</span><div class="seg" data-k="bplay"><button data-v="fill">Filled</button><button data-v="outline">Outline</button><button data-v="glow">Glow</button></div></div>
+<div class="fld"><span>Show in the player</span><div class="rb" id="bshow"><button class="tg" data-h="skr">±5/±10 s</button><button class="tg" data-h="sh">Shuffle</button><button class="tg" data-h="rp">Repeat</button><button class="tg" data-h="vol">Volume</button><button class="tg" data-h="spd">Speed</button><button class="tg" data-h="eqb">Sound</button><button class="tg" data-h="qb">Queue</button><button class="tg" data-h="lyb">Lyrics</button><button class="tg" data-h="slp">Sleep timer</button></div></div>
+<h3 class="sgh">Text and lists</h3>
+<div class="fld"><span>Font</span><div class="seg" data-k="font"><button data-v="sys">Standard</button><button data-v="round">Rounded</button><button data-v="serif">Serif</button><button data-v="mono">Monospace</button></div></div>
+<div class="fld"><span>Track list</span><div class="seg" data-k="dens"><button data-v="compact">Compact</button><button data-v="cozy">Normal</button><button data-v="big">Large covers</button></div></div>
+<div class="fld"><span>Player on a computer</span><div class="seg" data-k="pstyle"><button data-v="card">Floating card</button><button data-v="bar">Bar at the bottom</button></div></div>
+<div class="fld"><span>Home screen</span><div class="rb" id="hshow"><button class="tg" data-hh="greet">Greeting</button><button class="tg" data-hh="tiles">Tiles</button><button class="tg" data-hh="wr">Year in music</button><button class="tg" data-hh="shelves">Shelves</button></div></div>
+<h3 class="sgh">Cursor and touches</h3>
+<div class="fld"><span>Cursor</span><div class="seg" data-k="cur"><button data-v="off">System</button><button data-v="ring">Ring</button><button data-v="trail">Trail</button><button data-v="sparks">Sparks</button><button data-v="comet">Comet</button><button data-v="cross">Crosshair</button><button data-v="pixel">Pixel arrow</button></div><small class="hint">The cursor is shown with a mouse or touchpad. On a phone, taps light up instead.</small></div>
+<div class="fld"><span>Cursor size</span><input type="range" id="csize" min="0.6" max="2" step="0.1" aria-label="Cursor size"></div>
+<div class="fld"><span>Effects</span><div class="rb" id="cfx"><button class="tg" data-cf="cshim">Shimmer</button><button class="tg" data-cf="cclick">Flash on click</button><button class="tg" data-cf="ctap">Neon taps on a phone</button></div></div>
+<h3 class="sgh">Interface and background</h3>
+<div class="fld"><span>Interface</span><div class="seg" data-k="skin"><button data-v="voxel">Voxel</button><button data-v="glass">Glass</button><button data-v="terminal">Terminal</button><button data-v="pixel">Pixel</button><button data-v="flat">Flat</button><button data-v="custom">Custom</button></div><div class="rb" style="flex-wrap:wrap"><button id="csspick" class="tg">Choose CSS file</button><button id="csstpl" class="tg">Download template</button></div><small class="hint">Your own .css file overrides the interface styles</small><input type="file" id="cssfile" accept=".css,text/css" hidden></div>
+<div class="fld"><span>Winter mood</span><div class="seg" data-k="winter"><button data-v="auto">Auto</button><button data-v="on">On</button><button data-v="off">Off</button></div><small class="hint">Snow and a garland. “Auto” turns them on from December 15 to January 15.</small></div>
+<div class="fld"><span>Animated background</span><div class="seg" data-k="bgtpl"><button data-v="">Off</button><button data-v="fire">Fire</button><button data-v="water">Water</button><button data-v="rain">Rain</button><button data-v="snow">Snow</button><button data-v="forest">Forest</button><button data-v="space">Space</button><button data-v="aurora">Aurora</button><button data-v="sakura">Sakura</button><button data-v="synth">Synthwave</button><button data-v="matrix">Matrix</button><button data-v="lava">Lava lamp</button></div><small class="hint">Takes the neon color, the rainbow too</small></div>
+<div class="fld" id="fvfld" hidden><span>Variant</span><div class="seg" id="fvseg" data-k="bgvar"><button data-v="0">Classic</button><button data-v="1"></button><button data-v="2"></button></div></div>
+<div class="fld" id="fbfld" hidden><span>Beat reaction</span><div class="seg" data-k="bgbeat"><button data-v="on">To the beat</button><button data-v="off">Always moving</button></div><small class="hint">The background follows the music: silence, stillness; quiet, gentle motion; heavy bass, full power. Fire keeps its own colors.</small></div>
+<div class="fld"><span>Background picture</span><div class="rb" style="flex-wrap:wrap"><button id="bgpick" class="tg">Choose file</button><button id="bgclr" class="tg" hidden>Remove</button></div><div class="rb nm"><span>Dimming</span><input type="range" id="bgdim" min="0" max="90" aria-label="Dimming"></div><div class="rb nm"><span>Brightness</span><input type="range" id="bgbri" min="0" max="400" aria-label="Brightness"><span id="bgbriv">100%</span></div><div class="rb nm"><span>Blur</span><input type="range" id="bgblur" min="0" max="24" aria-label="Blur"></div><small class="hint">Image, GIF or video up to 40 MB. Stored only on this device.</small><input type="file" id="bgfile" accept="image/*,video/*" hidden></div>
+</div></div>
+</div>
+<div id="ted" hidden><div id="tsheet" role="dialog" aria-label="Edit"><div class="sh"><h2>Edit</h2><button class="g" id="tx" aria-label="Close"><i data-i="x"></i></button></div>
+<div id="tbody"><div class="tcov"><div id="tcv"></div><div class="tcb"><button id="tpick" class="tg">Choose cover</button><button id="tclr" class="tg">Remove cover</button><div class="rb"><button class="cdot" id="tcub" aria-label="Cube color"></button><button id="tcubr" class="tg">Same as everywhere</button></div></div></div>
+<label class="fld"><span>Title</span><input id="tti" type="text"></label><label class="fld"><span>Artist</span><input id="tar" type="text"></label><label class="fld"><span>Album</span><input id="tal" type="text"></label>
+<div class="fld"><span>Palette from cover</span><div id="tpal"></div><button id="tnr" class="tg" hidden>Same as everywhere</button></div>
+<label class="fld"><span>Lyrics (plain text or LRC)</span><textarea id="tly" rows="6"></textarea></label><div class="rb" style="flex-wrap:wrap"><button id="tlrc" class="tg">Load .lrc file</button><button id="tfind" class="tg">Find lyrics online</button></div><p class="hint" id="tnote">Sends the title and artist to lrclib.net.</p><div id="tres"></div></div>
+<div class="set-actions"><button class="cancel" id="tcancel">Cancel</button><button id="tsave">Save</button></div>
+<input type="file" id="tfile" accept="image/*" hidden><input type="file" id="tlf" accept=".lrc,.txt,text/plain" hidden></div></div>
+<div id="lyr" hidden><div id="lsheet" role="dialog" aria-label="Lyrics"><div class="sh"><h2 id="lyt"></h2><button class="g" id="lyfs" aria-label="Karaoke mode"><i data-i="max"></i></button><button class="g" id="lyx" aria-label="Close"><i data-i="x"></i></button></div>
+<div class="lyo" id="lyo" hidden><button class="g" id="lym" aria-label="Show lyrics earlier">−</button><span id="lyv">0.0 s</span><button class="g" id="lyp" aria-label="Show lyrics later">+</button></div><div id="lyb2"></div></div></div>
+<div id="eqd" hidden><div id="eqsheet" role="dialog" aria-label="Sound"><div class="sh"><h2>Sound</h2><button class="g" id="eqx" aria-label="Close"><i data-i="x"></i></button></div>
+<div class="eqbody"><div class="rb eqtop"><button id="eqon" class="tg">Equalizer</button><button class="g" id="eqreset">Reset</button></div>
+<div class="eqpre" id="eqpre"></div><div class="eqbands" id="eqbands"></div>
+<div class="fld"><span>Sound effect</span><div class="seg" id="sfxseg"><button data-v="">Normal</button><button data-v="slow">Slowed</button><button data-v="uslow">Ultra Slowed</button><button data-v="reverb">Reverb</button><button data-v="nightcore">Nightcore</button></div><div class="rb"><button id="s8d" class="tg" aria-pressed="false">8D sound</button></div><small class="hint">Slowed: slower and lower. Reverb: an echo. Nightcore: faster and higher. 8D: the sound circles around your head (use headphones).</small></div>
+<div class="fld"><span>Smooth transitions</span><div class="rb nm"><input type="range" id="xf" min="0" max="12" step="1" aria-label="Smooth transitions"><span id="xfv"></span></div><small class="hint">The next track starts on top of the ending one: no silence between tracks.</small></div>
+<div class="fld"><span>Volume leveling</span><div class="rb"><button id="levb" class="tg">Even out loud and quiet tracks</button></div></div></div></div></div>
+<div id="wr" hidden><div class="wrbox"><div class="wrbars" id="wrbars"></div><canvas id="wrc" width="1080" height="1920" aria-label="My year in music"></canvas>
+<div class="wrbtns"><button class="g" id="wrprev" aria-label="Previous"><i data-i="back"></i></button><button id="wrsave"><i data-i="dl"></i> Save image</button><button id="wrshare"><i data-i="ext"></i> Share</button><button class="g" id="wrnext" aria-label="Next"><i data-i="back" ></i></button><button class="g" id="wrx" aria-label="Close"><i data-i="x"></i></button></div></div></div>
+<div id="keys" hidden><div id="keysheet" role="dialog" aria-label="Keyboard shortcuts"><div class="sh"><h2>Keyboard shortcuts</h2><button class="g" id="keyx" aria-label="Close"><i data-i="x"></i></button></div><div id="keyl"></div></div></div>
+<div id="lng" hidden><div id="lngsheet" role="dialog" aria-label="Which language do you prefer?"><div class="sh"><h2>Which language do you prefer?</h2></div><div id="lngl"></div><div class="set-actions"><button id="lngok">Continue →</button></div></div></div>
+<div id="gen" hidden><div id="gensheet" role="dialog" aria-label="What music do you like?"><div class="sh"><h2>What music do you like?</h2></div><p class="hint gsub">Pick a few genres and we will put together recommendations. The music plays free and without ads.</p><div id="genl"></div><div class="set-actions"><button class="cancel" id="genskip">Skip</button><button id="genok">Show recommendations</button></div></div></div>
+<div id="qp" hidden><div id="qpsheet" role="dialog" aria-label="Queue"><div class="sh"><h2>Queue</h2><button class="g" id="qpx" aria-label="Close"><i data-i="x"></i></button></div><div id="qpl"></div></div></div>
+<div id="sl" hidden><div id="slsheet" role="dialog" aria-label="Sleep timer"><div class="sh"><h2>Sleep timer</h2><button class="g" id="slx" aria-label="Close"><i data-i="x"></i></button></div>
+<p id="slst" class="slst"></p><div id="slg"></div>
+<div class="fld"><span>Custom time</span><div class="rb"><input id="slv" type="number" min="1" max="9999" step="1" value="20" inputmode="numeric" aria-label="Custom time"><select id="slu" aria-label="Custom time"><option value="s">sec</option><option value="m" selected>min</option><option value="h">hour</option><option value="d">days</option><option value="w">wk</option><option value="mo">mo</option><option value="y">yr</option><option value="c">century</option></select><button id="slgo">Start</button></div></div>
+<div class="fld slalmf"><span>Alarm</span><div class="rb"><input type="time" id="slat" value="07:30" aria-label="Alarm"><button id="slab" class="tg" aria-pressed="false"></button><button class="tg slalm" id="slalm"><i data-i="alarm"></i> Days</button></div></div><div class="fld slalmf2"><span>What to play</span><div class="rb"><select id="slasrc" aria-label="What to play"></select></div></div>
+<div class="set-actions"><button class="cancel" id="sloff">Turn off</button></div></div></div>
+<div id="cp" hidden><div class="box" role="dialog" aria-label="Color picker"><h3>Color picker</h3><div class="cpm"><div id="cpsv"><div id="cpsvk"></div></div><div id="cph"><div id="cphk"></div></div>
+<div class="cpr"><div class="cpsw"><span>New</span><div id="cpn"></div><div id="cpo" title="Current"></div><span>Current</span></div>
+<div class="cpf"><label>H°<input type="number" id="cph1" min="0" max="360" step="1" inputmode="numeric"></label><label>S%<input type="number" id="cps1" min="0" max="100" step="1" inputmode="numeric"></label><label>B%<input type="number" id="cpv1" min="0" max="100" step="1" inputmode="numeric"></label>
+<label>R<input type="number" id="cpr1" min="0" max="255" step="1" inputmode="numeric"></label><label>G<input type="number" id="cpg1" min="0" max="255" step="1" inputmode="numeric"></label><label>B<input type="number" id="cpb1" min="0" max="255" step="1" inputmode="numeric"></label>
+<label class="x">#<input type="text" id="cpx" maxlength="7" spellcheck="false" autocomplete="off"></label></div></div></div>
+<div class="set-actions"><button class="cancel" id="cpc">Cancel</button><button id="cpok">OK</button></div></div></div>
+<div id="cm" class="cm" role="menu" aria-label="Context menu" hidden></div>
+<div id="dz" hidden><div>Drop files here</div></div>
+<div id="ask" hidden><div class="box"><p id="askm"></p><label id="askc" class="ckl" hidden><input type="checkbox" id="askck"><span>Don’t warn again</span></label><div class="set-actions"><button class="cancel" id="askn">Cancel</button><button id="asky">Delete</button></div></div></div>
+<div id="spm" hidden><div class="box" role="dialog" aria-label="Playback speed"><h3>Playback speed</h3><div class="rb nm"><input id="spin" class="num" type="number" min="0.1" max="16" step="0.05" inputmode="decimal" aria-label="Speed"><span>×</span></div><div id="spp" class="seg"></div><p class="hint" id="sph"></p><div class="set-actions"><button class="cancel" id="spc">Cancel</button><button id="spok">Apply</button></div></div></div>
+<div id="plp" hidden><div class="box" role="dialog" aria-label="Add to album"><h3>Add to album</h3><div id="plpl"></div><div class="rb nm"><input type="text" id="plpn" class="num txt" placeholder="New album" aria-label="New album" maxlength="60" autocomplete="off"><button id="plpa" aria-label="New album"><i data-i="plus"></i></button></div><div class="set-actions"><button class="cancel" id="plpx">Close</button></div></div></div>
+<div id="pld" hidden><div class="box" role="dialog" aria-label="Album name"><h3 id="pldt">New album</h3><div id="pldx" class="pldx"><span id="pldcv"></span><div class="pldb"><button id="pldpick" class="tg">Choose photo</button><button id="pldclr" class="tg">Remove photo</button><input type="file" id="pldf" accept="image/*" hidden></div></div><input type="text" id="pldn" class="num txt" maxlength="60" autocomplete="off" aria-label="Album name"><input type="text" id="plda" class="num txt" maxlength="80" autocomplete="off" placeholder="Album artist" aria-label="Album artist"><div class="set-actions"><button class="cancel" id="pldc">Cancel</button><button id="pldok">Save</button></div></div></div>
+<div id="prof" hidden><div id="profsheet" role="dialog" aria-label="Profile"><div class="sh"><button class="g" id="pstbk" aria-label="Back" hidden><i data-i="back"></i></button><h2 id="proft">Profile</h2><div class="hb" id="pstund" hidden><button class="g" id="undo" aria-label="Undo" disabled><i data-i="undo"></i></button><button class="g" id="redo" aria-label="Redo" disabled><i data-i="redo"></i></button><button class="g" id="reset">Reset</button></div><button class="g" id="profx" aria-label="Close"><i data-i="x"></i></button></div><div id="profb">
+<div id="pacc" hidden></div>
+<div id="pmain">
+<div class="pcard" id="pcard"></div>
+<div id="pview">
+<div class="hub"><button id="hubtog"><i data-i="users"></i>Listen together<small></small></button><button id="hubwr"><i data-i="spark"></i>My year in music<small>Your stats as stories</small></button><button id="hubwc"><i data-i="image"></i>Voxelify Wrapped<small>Neon cards to share</small></button><button id="hubobs"><i data-i="obs"></i>OBS widget<small>For your stream</small></button><button id="hubalm"><i data-i="alarm"></i>Alarm<small>Wake up to your music</small></button><button id="hubadc" hidden><i data-i="crown"></i>Console<small>People and moderation</small></button><button id="hubfoc"><i data-i="timer"></i>Focus timer<small>Music for work and study</small></button><button id="hubppl"><i data-i="search"></i>Find people<small>By @username or name</small></button></div>
+<h3 class="sgh" id="pmyth" hidden>My tracks</h3><div id="pmyt" hidden></div>
+<h3 class="sgh" id="preph" hidden>Reports</h3><div id="prep" hidden></div>
+</div>
+<div id="pedit" hidden>
+<label class="fld"><span>Username</span><div class="hdl"><b>@</b><input id="pfh" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Username"></div><small class="hint" id="pfhs"></small></label>
+<label class="fld"><span>Name</span><input type="text" id="pfn" class="num txt" maxlength="20" autocomplete="off" placeholder="How everyone will see you"></label>
+<div class="fld"><span>Photo</span><div class="rb"><button id="pfpick" class="tg">Choose photo</button><button id="pfclr" class="tg">Remove photo</button></div><input type="file" id="pff" accept="image/*" hidden></div>
+<div class="fld"><span>Profile color</span><div class="sws"><div id="pfsw"></div><button class="cdot" id="pfcp" aria-label="Custom color"></button></div></div>
+<label class="fld"><span>About me</span><textarea id="pfbio" maxlength="160" rows="2"></textarea></label>
+<label class="fld"><span>Favorite genre</span><input type="text" id="pfg" class="num txt" maxlength="32" autocomplete="off"></label>
+<div class="fld"><span>Profile cover</span><div class="pk" id="pfcov"></div><div class="rb"><button id="pfcovp" class="tg">Your own picture</button></div><input type="file" id="pfcf" accept="image/*" hidden></div>
+<div class="fld"><span>Avatar frame</span><div class="pk" id="pffr"></div></div>
+<div class="fld"><span>Stickers and masks</span><div class="pk" id="pfst"></div><small class="hint">Tap a sticker to put it on the card, then drag it anywhere. Tap it on the card to make it bigger, turn it or remove it. Locked ones open with easter eggs and badges.</small></div>
+<div class="set-actions"><button id="pfdone">Done</button></div>
+</div>
+<div id="pset" hidden>
+<div class="fld"><span>In listening rooms</span><div class="rb"><button id="psb" class="tg">Show my badges</button></div></div>
+<div class="fld"><span>On my profile</span><div class="rb"><button id="psl" class="tg">Show what I’m listening to</button></div></div>
+<div class="fld"><span>Account</span><small class="hint" id="psacc"></small></div>
+<div class="fld" id="pslf" hidden><span>Google</span><div class="rb"><button id="pslink" class="tg">Link a Google account</button></div><small class="hint">Your @username and profile move to the cloud: people can find you, and it works on all your devices.</small></div>
+<div class="fld" id="pslmf" hidden><span>E-mail</span><div class="rb"><button id="pslinkm" class="tg">Link an e-mail</button></div><small class="hint">Sign in with an e-mail and a password instead of Google.</small></div>
+<div class="fld"><span>Delete</span><div class="rb"><button id="psdel" class="tg danger">Delete this profile</button></div></div>
+<div class="fld"><span>Badges</span><div class="bdgs" id="pbdg"></div><div id="pcol"></div></div>
+</div>
+</div>
+</div></div></div>
+<button id="egg" aria-label="Easter egg" hidden></button>
+<div id="upl" hidden><div id="uplsheet" role="dialog" aria-label="Upload a track"><div class="sh"><h2>Upload a track</h2><button class="g" id="uplx" aria-label="Close"><i data-i="x"></i></button></div><div id="uplb">
+<p class="hint">Upload the track to Audius or the Internet Archive (both free) and paste its link here. A direct https link to an mp3 works too. Voxelify keeps the link, the title and the cover; people will find the track in the search and on your profile.</p>
+<label class="fld"><span>Link to the track</span><input id="uplu" class="num txt" type="url" inputmode="url" placeholder="https://audius.co/…" autocomplete="off" spellcheck="false" autocapitalize="off"></label>
+<label class="fld"><span>Title</span><input id="uplt" class="num txt" maxlength="100" autocomplete="off"></label>
+<label class="fld"><span>Genre</span><input id="uplg" class="num txt" maxlength="32" autocomplete="off"></label>
+<div class="fld"><span>Cover</span><div class="uplcr"><span id="uplcv"></span><button id="uplpick" class="tg">Choose picture</button></div><input type="file" id="uplf" accept="image/*" hidden></div>
+<label class="uplck"><input type="checkbox" id="uplok"> <span>I made this track or have the rights to publish it. Someone else’s music will be removed and may get the profile banned.</span></label>
+<small class="hint" id="upls"></small>
+</div><div class="set-actions"><button class="cancel" id="uplx2" onclick="hideAnim($('upl'))">Cancel</button><button id="uplgo">Publish</button></div></div></div>
+<div id="pub" hidden><div id="pubsheet" role="dialog" aria-label="Profile"><div class="sh"><h2>Profile</h2><button class="g" id="pubx" aria-label="Close"><i data-i="x"></i></button></div><div id="pubb"></div></div></div>
+<div id="tog" hidden><div id="togsheet" role="dialog" aria-label="Listen together"><div class="sh"><h2>Listen together</h2><button class="g" id="togx" aria-label="Close"><i data-i="x"></i></button></div><div id="togb"></div></div></div>
+<div id="togfx" aria-hidden="true"></div>
+<div id="alm" hidden><div id="almsheet" role="dialog" aria-label="Alarm"><div class="sh"><h2>Alarm</h2><button class="g" id="almx" aria-label="Close"><i data-i="x"></i></button></div><div id="almb">
+<div class="almtop"><input type="time" id="almt" value="07:30" aria-label="Time"><button id="almbtn" class="tg" aria-pressed="false"></button></div>
+<p class="hint" id="almst"></p>
+<div class="fld"><span>Days</span><div class="rb almd" id="almd"></div><small class="hint">No days chosen: every day.</small></div>
+<div class="fld"><span>What to play</span><select id="almsrc" aria-label="What to play"></select></div>
+<div class="fld"><span>Gentle start</span><div class="seg" id="almf"><button data-v="0">Off</button><button data-v="30">30 s</button><button data-v="60">1 min</button><button data-v="180">3 min</button></div><small class="hint">The volume rises slowly.</small></div>
+<div class="fld"><span>Screen</span><div class="rb"><button id="almk" class="tg" aria-pressed="false">Keep the screen on</button></div></div>
+<small class="hint">The alarm works while Voxelify is open. On a phone, leave it on charge with the app open and turn on “Keep the screen on”: browsers do not let websites wake a sleeping phone.</small>
+</div><div class="set-actions"><button class="cancel" id="almtest">Test</button></div></div></div>
+<div id="almr" hidden><div class="almrb" role="alertdialog" aria-label="Alarm"><i data-i="alarm"></i><b id="almrt"></b><span>Alarm</span><div class="rb"><button id="almsn" class="tg">Snooze 10 min</button><button id="almstop">Stop</button></div><button class="g" id="almkeep">Keep listening</button></div></div>
+<div id="adc" hidden><div id="adcsheet" role="dialog" aria-label="Founder’s console"><div class="sh"><h2>Founder’s console</h2><button class="g" id="adcx" aria-label="Close"><i data-i="x"></i></button></div><input type="search" id="adcq" class="num txt" placeholder="Name or @username" aria-label="Name or @username" autocomplete="off" autocapitalize="off" spellcheck="false"><div id="adcl"></div></div></div>
+<div id="gd" hidden><div id="gdsheet" role="dialog" aria-label="How Voxelify works"><div class="sh"><h2>How Voxelify works</h2><button class="g" id="gdx" aria-label="Close"><i data-i="x"></i></button></div><div id="gdl"></div></div></div>
+<input type="file" id="m3uf" accept=".m3u,.m3u8,audio/x-mpegurl,audio/mpegurl" hidden>
+<div id="garl" aria-hidden="true"></div>
+<div id="cut" hidden><div id="cutsheet" role="dialog" aria-label="Cut a ringtone"><div class="sh"><h2>Cut a ringtone</h2><button class="g" id="cutx" aria-label="Close"><i data-i="x"></i></button></div>
+<p id="cutn"></p><div id="cutw"><canvas id="cutc" aria-label="Waveform"></canvas><span id="cutl"></span></div>
+<div class="cutr"><span>Start</span><input type="range" id="cuta" min="0" max="1" step="0.1" aria-label="Start"><span>End</span><input type="range" id="cutb" min="0" max="1" step="0.1" aria-label="End"></div>
+<div class="rb" style="margin-top:10px"><button id="cutf" class="tg on" aria-pressed="true">Fade in and out</button></div>
+<div class="cutb"><button id="cutplay" class="tg"><i data-i="play"></i> Listen</button><button id="cutsave"><i data-i="dl"></i> Save file</button><button id="cutadd" class="tg"><i data-i="plus"></i> Add to library</button></div>
+<small class="hint">Tap the waveform to move the nearest edge. For a ringtone, 20–30 seconds is enough. The file is saved as WAV.</small></div></div>
+<div id="foc" hidden><div id="focsheet" role="dialog" aria-label="Focus timer"><div class="sh"><h2>Focus timer</h2><button class="g" id="focx" aria-label="Close"><i data-i="x"></i></button></div>
+<div class="focring" id="focr"><div class="focin"><b id="foct">25:00</b><span id="focp"></span></div></div>
+<div class="focbtn"><button id="focgo"></button><button id="focsk" class="tg"><i data-i="next"></i> Skip</button><button id="focrs" class="tg"><i data-i="undo"></i> Reset</button></div>
+<small class="hint" id="focd"></small>
+<div class="fld"><span>Focus</span><div class="seg" id="focw"><button data-v="15">15 min</button><button data-v="25">25 min</button><button data-v="45">45 min</button><button data-v="50">50 min</button></div></div>
+<div class="fld"><span>Break</span><div class="seg" id="focb"><button data-v="5">5 min</button><button data-v="10">10 min</button><button data-v="15">15 min</button></div></div>
+<small class="hint">Music plays while you focus and pauses for the break. A soft chime marks each switch.</small></div></div>
+<div id="toast" role="status"></div>
+<div id="on" hidden><div id="onsheet" role="dialog" aria-label="Online search"><div class="sh"><h2>Online search</h2><button class="g" id="onx" aria-label="Close"><i data-i="x"></i></button></div><div class="rb onqrow"><input type="search" id="onq" placeholder="Song or artist" aria-label="Song or artist" enterkeyhint="search"><button id="ongo" aria-label="Search"><i data-i="search"></i></button></div><div class="onsafe"><button id="onsafe" class="tg" aria-pressed="true"><i data-i="shield"></i> Only music free to reuse</button><small id="onsh">CC0 and public domain: use anywhere. CC BY and BY-SA: use anywhere, but credit the author (track menu → Copy credit).</small></div><div id="onr"></div><div class="onfold"><details><summary>Where downloads go</summary><div class="rb onplr"><span>Add downloads to album</span><select id="onpl" class="num sel" aria-label="Add downloads to album"></select></div><div class="rb onplr"><button id="onfv" class="tg" aria-pressed="false"><i data-i="heart"></i> Add downloads to Favorites</button></div></details><details id="onext"><summary>Search on other sites</summary><div class="rb" id="onexl"></div></details></div></div></div>
+<audio id="a" preload="metadata" crossorigin="anonymous"></audio>
+<div id="car" hidden role="dialog" aria-label="Car mode"><button class="g" id="carx" aria-label="Close"><i data-i="x"></i></button><div id="carc" aria-label="Tap: play or pause. Swipe: next or previous"></div><div id="cart"><b id="carn"></b><small id="cara"></small></div><div id="carp"><i></i></div><div id="carb"><button id="carpv" aria-label="Previous"><i data-i="prev"></i></button><button id="carpp" aria-label="Play"><i data-i="play"></i></button><button id="carnx" aria-label="Next"><i data-i="next"></i></button></div><div id="carv"><button id="carvd" aria-label="Quieter"><i data-i="minus"></i></button><button id="carvu" aria-label="Louder"><i data-i="plus"></i></button></div></div>
+<script src="firebase-config.js"></script>
+<script>
+/* @код */
+</script></body></html>
