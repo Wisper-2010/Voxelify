@@ -1,0 +1,15 @@
+# Your music and the old Python version's data do not belong in the repository
+python-version/media/
+python-version/library.json
+*.mp3
+*.mp4
+*.m4a
+*.wav
+*.flac
+*.ogg
+# …except the app's own short sounds (the owner's files for rooms and other events)
+!sounds/*.wav
+!sounds/*.mp3
+!sounds/*.ogg
+__pycache__/
+.DS_Store

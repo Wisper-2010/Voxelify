@@ -1,0 +1,176 @@
+{
+  "name": "voxelify",
+  "productName": "Voxelify",
+  "version": "1.0.0",
+  "vxBuild": "1.0.0",
+  "description": "Voxelify: music, rooms, servers and calls",
+  "author": "Wisper",
+  "homepage": "https://wisper-2010.github.io/Voxelify/",
+  "repository": "github:Wisper-2010/Voxelify",
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "koffi": "3.5.0",
+    "uiohook-napi": "^1.5.4"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "io.github.wisper_2010.voxelify",
+    "npmRebuild": false,
+    "afterPack": "adhoc-sign.js",
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://github.com/Wisper-2010/Voxelify/releases/download/v1.0.0"
+      }
+    ],
+    "productName": "Voxelify",
+    "copyright": "Voxelify",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "pickpre.js",
+      "point.html",
+      "point.js",
+      "pointpre.js",
+      "ctl.js",
+      "ctl.html",
+      "ctlui.js",
+      "ctlpre.js",
+      "picker.html",
+      "flyout.html",
+      "flyout.js",
+      "flypre.js",
+      "build/icon.png",
+      "build/tray.png"
+    ],
+    "asarUnpack": [
+      "node_modules/uiohook-napi/**",
+      "node_modules/koffi/**",
+      "node_modules/@koromix/**"
+    ],
+    "fileAssociations": [
+      {
+        "ext": "mp3",
+        "name": "Audio",
+        "description": "Audio file",
+        "role": "Viewer"
+      },
+      {
+        "ext": "ogg",
+        "name": "Audio",
+        "description": "Audio file",
+        "role": "Viewer"
+      },
+      {
+        "ext": "oga",
+        "name": "Audio",
+        "description": "Audio file",
+        "role": "Viewer"
+      },
+      {
+        "ext": "opus",
+        "name": "Audio",
+        "description": "Audio file",
+        "role": "Viewer"
+      },
+      {
+        "ext": "flac",
+        "name": "Audio",
+        "description": "Audio file",
+        "role": "Viewer"
+      },
+      {
+        "ext": "wav",
+        "name": "Audio",
+        "description": "Audio file",
+        "role": "Viewer"
+      },
+      {
+        "ext": "m4a",
+        "name": "Audio",
+        "description": "Audio file",
+        "role": "Viewer"
+      },
+      {
+        "ext": "aac",
+        "name": "Audio",
+        "description": "Audio file",
+        "role": "Viewer"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Voxelify",
+      "uninstallDisplayName": "Voxelify",
+      "artifactName": "Voxelify-Setup-1.0.0.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.music",
+      "icon": "build/icon.png",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Voxelify uses the microphone for voice channels and calls.",
+        "NSCameraUsageDescription": "Voxelify uses the camera for video calls.",
+        "NSAudioCaptureUsageDescription": "Voxelify uses the sound of the computer when you share your screen."
+      },
+      "artifactName": "Voxelify-1.0.0-${arch}.${ext}"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "AudioVideo",
+      "maintainer": "Voxelify",
+      "icon": "build/icon.png",
+      "artifactName": "Voxelify-1.0.0-${arch}.${ext}"
+    }
+  }
+}
