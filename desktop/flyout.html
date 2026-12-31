@@ -1,0 +1,67 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https: blob:; style-src 'unsafe-inline'; script-src 'self' file:">
+<title>Voxelify</title>
+<style>
+/* Мини-плеер у часов: всё в трёх строках — обложка и кнопки, полоса песни, звук и окна */
+:root{--acc:#c06bff;--ink:#f3eaff;--mute:#a898c9}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;background:transparent;overflow:hidden;user-select:none;font:12px/1.25 "Segoe UI",system-ui,sans-serif;color:var(--ink)}
+.card{position:absolute;inset:5px;border-radius:13px;background:linear-gradient(160deg,#1d0b36,#0d0619 70%);border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);box-shadow:0 0 5px color-mix(in srgb,var(--acc) 35%,transparent);padding:7px 8px 5px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:var(--bgimg) center/cover;filter:blur(24px) saturate(1.4);opacity:.28;z-index:0;transform:scale(1.3)}
+.card>*{position:relative;z-index:1}
+.card>#bg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.card:has(#bg:not([hidden]))::before{display:none}
+.card:has(#bg:not([hidden])) :is(#ti,#ar,.prog span){text-shadow:0 1px 3px #000}
+.card:has(#bg:not([hidden])){--mute:#d9cdf0}
+.top{display:flex;gap:7px;align-items:center}
+#cov{width:36px;height:36px;border:0;padding:0;border-radius:8px;flex:none;cursor:pointer;background:#2a1450 center/cover;box-shadow:0 0 8px color-mix(in srgb,var(--acc) 50%,transparent)}
+.meta{min-width:0;flex:1}
+#ti{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ar{color:var(--mute);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic{background:none;border:0;color:var(--mute);cursor:pointer;border-radius:6px;width:23px;height:23px;display:grid;place-items:center;flex:none;font:inherit;font-weight:700;position:relative;padding:0}
+.ic:hover{background:rgba(255,255,255,.08);color:var(--ink)}
+.ic.on{color:var(--acc)}
+.ic.on svg{filter:drop-shadow(0 0 4px var(--acc))}
+.ic svg{width:15px;height:15px;fill:currentColor}
+.ic small{position:absolute;font-size:7px;bottom:0;right:1px}
+.prog{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:10px;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--acc) var(--p,0%),rgba(255,255,255,.15) var(--p,0%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 6px var(--acc)}
+.ctl{display:flex;align-items:center;flex:none}
+#pp{width:29px;height:29px;border-radius:50%;background:var(--acc);color:#12041f;margin:0 2px}
+#pp:hover{filter:brightness(1.12)}
+.row{display:flex;align-items:center}
+.row input{margin:0 5px 0 2px}
+#spd{width:auto;padding:0 3px;font-size:11px}
+.call{display:contents}
+.call .ic.on{color:#ff5c8a}
+.call .ic.on svg{filter:none}
+.idle .prog,.idle .ctl{opacity:.45}
+</style></head>
+<body><div class="card idle" id="card"><canvas id="bg" width="580" height="212" hidden></canvas>
+ <div class="top"><button id="cov"></button><div class="meta"><div id="ti"></div><div id="ar"></div></div>
+  <div class="ctl">
+  <button class="ic" id="prev"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+  <button class="ic" id="pp"><svg viewBox="0 0 24 24"><path id="ppi" d="M7 4l13 8-13 8z"/></svg></button>
+  <button class="ic" id="next"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+  </div></div>
+ <div class="prog"><button class="ic" id="rw"><svg viewBox="0 0 24 24"><path d="M11 6v12l-8-6zM21 6v12l-8-6z"/></svg><small>10</small></button><span id="cur">0:00</span><input type="range" id="seek" min="0" max="1" step="0.1" value="0"><span id="dur">0:00</span><button class="ic" id="ff"><svg viewBox="0 0 24 24"><path d="M3 6v12l8-6zM13 6v12l8-6z"/></svg><small>10</small></button></div>
+ <div class="row">
+  <button class="ic" id="vic"><svg viewBox="0 0 24 24"><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none"/><path d="M4 9h4l5-4v14l-5-4H4z"/></svg></button><input type="range" id="vol" min="0" max="1" step="0.01" value="1">
+  <button class="ic" id="sh"><svg viewBox="0 0 24 24"><path d="M16 4h4v4l-1.4-1.4-3.3 3.3-1.4-1.4 3.3-3.3zM4 6h3.5l9 10.6 2.1-2.1L20 16v4h-4l1.4-1.4L15.6 16.6 6.6 8H4zM4 16h3l2.4-2.8 1.4 1.4L7.9 18H4z"/></svg></button>
+  <button class="ic" id="rp"><svg viewBox="0 0 24 24"><path d="M7 7h10V4l4 4-4 4V9H7v3H5V9a2 2 0 0 1 2-2zm10 10H7v3l-4-4 4-4v3h10v-3h2v3a2 2 0 0 1-2 2z"/></svg><small id="rp1" hidden>1</small></button>
+  <button class="ic" id="spd">1×</button>
+  <button class="ic" id="eqb"><svg viewBox="0 0 24 24"><path d="M5 3h2v8h2v2H3v-2h2zm0 12h2v6H5zM11 3h2v4h2v2H9V7h2zm0 8h2v10h-2zM17 3h2v10h2v2h-6v-2h2zm0 14h2v4h-2z"/></svg></button>
+  <button class="ic" id="qb"><svg viewBox="0 0 24 24"><path d="M3 5h13v2H3zm0 5h13v2H3zm0 5h8v2H3zm11 0 7 3.5-7 3.5z"/></svg></button>
+  <button class="ic" id="lyb"><svg viewBox="0 0 24 24"><path d="M9 3h11v13.5A3.5 3.5 0 1 1 18 13.3V7h-7v9.5A3.5 3.5 0 1 1 9 13.3z"/></svg></button>
+  <button class="ic" id="slp"><svg viewBox="0 0 24 24"><path d="M14.5 3A8.5 8.5 0 1 0 21 16.6 7 7 0 0 1 14.5 3z"/></svg></button>
+  <div class="call" id="call" hidden>
+   <button class="ic" id="mic"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0h-2a4 4 0 0 1-8 0zM11 18h2v3h-2z"/></svg></button>
+   <button class="ic" id="deaf"><svg viewBox="0 0 24 24"><path d="M12 3a8 8 0 0 0-8 8v7a2 2 0 0 0 2 2h2v-7H6v-2a6 6 0 0 1 12 0v2h-2v7h2a2 2 0 0 0 2-2v-7a8 8 0 0 0-8-8z"/></svg></button>
+  </div>
+ </div>
+</div>
+<script src="flyout.js"></script>
+</body></html>

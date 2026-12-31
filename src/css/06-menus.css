@@ -1,0 +1,1425 @@
+/* ─── Меню, опросы, наклейки треков, телефоны, перетаскивание ─── */
+/* меню по правой кнопке и подсказки остаются поверх полноэкранных окон, таких как «Комнаты» */
+#cm {
+  z-index: 96;
+}
+#btip {
+  z-index: 97;
+}
+.pmrow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+}
+.pmrow .tg {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pmrow .tg[aria-pressed='true'],
+.rmlm[aria-pressed='true'],
+.vcm[aria-pressed='true'],
+#clpm[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px var(--acc);
+}
+.rmlm {
+  flex: none;
+  margin-inline-start: auto;
+}
+#padpop {
+  z-index: 410;
+}
+#cm {
+  z-index: 420;
+  max-height: calc(100vh - 16px);
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.cm {
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity 0.14s ease,
+    transform 0.18s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.cm.open {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cm {
+    transform: none;
+    transition: opacity 0.1s;
+  }
+}
+.cm .cmr {
+  padding: 6px 12px 10px;
+}
+.cm .cmr label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 30px;
+  font-weight: 500;
+}
+.cm .cmr output {
+  margin-left: auto;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+.cm .cmr input {
+  display: block;
+  width: 100%;
+  margin: 4px 0 0;
+}
+.cm .cmck {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 2px solid var(--mute);
+  flex: none;
+}
+.cm .cmck svg {
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+}
+.cm [aria-checked='true'] .cmck {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: #fff;
+}
+.cm [aria-checked='true'] .cmck svg {
+  opacity: 1;
+}
+.cm .chips.emo {
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+.cm .chips.emo button {
+  flex: 1 0 32px;
+  min-width: 32px;
+  border-radius: 10px;
+  min-height: 38px;
+  padding: 4px 0;
+  justify-content: center;
+  font-size: 18px;
+}
+@media (hover: none) {
+  #svl [data-m],
+  #chb2 .chm,
+  .svvu {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+#gcr {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  z-index: 430;
+  width: min(500px, calc(100vw - 24px));
+  transform: translate(-50%, -12px);
+  opacity: 0;
+  transition:
+    opacity 0.18s ease,
+    transform 0.22s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+#gcr.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+#gcr[hidden] {
+  display: none;
+}
+#gcr .gcw {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 40px #000a;
+}
+#gcr .gcav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--acc) 30%, transparent);
+  flex: none;
+}
+#gcr .gct {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+#gcr .gct b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#gcr .gct small {
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+#gcr .gct small {
+  color: var(--mute);
+}
+#gcr .gcb {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+#gcr .gcb button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 12px;
+  color: #fff;
+  font-weight: 700;
+}
+#gcr .gcok {
+  background: #23a55a;
+}
+#gcr .gcno {
+  background: #da373c;
+}
+@media (max-width: 420px) {
+  #gcr .gcb button span {
+    display: none;
+  }
+  #gcr .gcb button {
+    padding: 8px 11px;
+  }
+}
+#svh [data-gcall].gclive {
+  color: #23a55a;
+}
+#svsg.foc {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  align-content: start;
+}
+#svsg.foc figure.big {
+  grid-column: 1/-1;
+  order: -1;
+  width: 100%;
+  aspect-ratio: auto;
+  height: min(58vh, 560px);
+  min-height: 180px;
+  background: #000;
+}
+#svsg figure.big video {
+  object-fit: contain;
+}
+#svsg figure .svfs {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  background: #000a;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+#svsg figure:hover .svfs,
+#svsg figure .svfs:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  #svsg figure .svfs {
+    opacity: 1;
+  }
+}
+#svsg .svsci {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  display: inline-flex;
+  padding: 4px 6px;
+  border-radius: 8px;
+  background: #000b;
+}
+.trkc {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: min(260px, 70vw);
+  max-width: 100%;
+  padding: 8px 10px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  overflow: hidden;
+}
+.trkc .trki {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--acc) 25%, transparent);
+  flex: none;
+}
+.trkc .trkt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.trkc .trkt b,
+.trkc .trkt small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.trkc .trkt small {
+  color: var(--mute);
+}
+.trkc .trkb {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+.trkc .trkb .tg {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.trkc.busy .trkb {
+  opacity: 0.55;
+  pointer-events: none;
+}
+.trkc .trkp {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.trkc .trkp i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--acc);
+  transition: width 0.2s;
+}
+.trkc .trkp[hidden] {
+  display: none;
+}
+.chm.trkm {
+  max-width: min(420px, 88%);
+}
+.shtr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  margin-bottom: 10px;
+}
+.shtr span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.shtr small {
+  color: var(--mute);
+}
+.shh {
+  margin: 10px 0 6px;
+}
+.shl .adcr.done {
+  opacity: 0.6;
+}
+.shl .shgi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--acc) 25%, transparent);
+}
+/* опросы, списки дел, новости, закреплённые треки, подсказка о настройке */
+.chm.cxw,
+[data-m].cxw .cxc {
+  max-width: min(440px, 100%);
+}
+.chm.cxw {
+  width: min(440px, 86%);
+}
+.cxc {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: min(260px, 100%);
+  text-align: start;
+}
+.cxhd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--mute);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.cxhd svg {
+  width: 15px;
+  height: 15px;
+}
+.cxq {
+  font-size: 15px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.cxos,
+.cxis {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cxo,
+.cxi {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--panel) 70%, transparent);
+  color: var(--ink);
+  text-align: start;
+  overflow: hidden;
+  cursor: pointer;
+  font: inherit;
+}
+.cxo:hover,
+.cxi:hover {
+  border-color: color-mix(in srgb, var(--acc) 60%, var(--line));
+}
+.cxo i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: color-mix(in srgb, var(--acc) 26%, transparent);
+  transition: width 0.35s ease;
+  pointer-events: none;
+}
+.cxo.on i {
+  background: color-mix(in srgb, var(--acc) 42%, transparent);
+}
+.cxo > span,
+.cxo > em,
+.cxi > span,
+.cxi > small {
+  position: relative;
+}
+.cxmk,
+.cxck {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--ink) 40%, transparent);
+}
+.cxo.mul .cxmk,
+.cxck {
+  border-radius: 6px;
+}
+.cxo.on .cxmk,
+.cxi.on .cxck {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: #fff;
+}
+.cxmk svg,
+.cxck svg {
+  width: 13px;
+  height: 13px;
+}
+.cxot,
+.cxit {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.cxo em {
+  font-style: normal;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.cxi {
+  flex-wrap: wrap;
+}
+.cxi.on .cxit {
+  text-decoration: line-through;
+  color: var(--mute);
+}
+.cxi small {
+  flex-basis: 100%;
+  padding-inline-start: 28px;
+  color: var(--mute);
+  font-size: 12px;
+}
+.cxft {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--mute);
+  font-size: 12px;
+}
+.cxft .cxun {
+  font-size: 12px;
+  padding: 4px 8px;
+  min-height: 0;
+}
+/* газета: всегда бумага и чернила, какой бы ни была тема */
+.cxpp {
+  background: #f4eedf;
+  color: #1e1a14;
+  border-radius: 6px;
+  padding: 12px 14px 14px;
+  font-family: Georgia, 'Times New Roman', 'Noto Serif', serif;
+  box-shadow:
+    0 1px 0 #0002 inset,
+    0 6px 18px #0004;
+  overflow: hidden;
+}
+.cxnm {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 3px double #1e1a14;
+  font-size: 11px;
+  color: #5b5244;
+}
+.cxnm span:last-child {
+  text-align: end;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cxnm span:first-child {
+  white-space: nowrap;
+}
+.cxnm b {
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1e1a14;
+  font-weight: 900;
+}
+.cxnh {
+  margin: 10px 0 8px;
+  font-size: 21px;
+  line-height: 1.15;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.cxph {
+  display: grid;
+  gap: 4px;
+  margin: 6px 0 10px;
+}
+.cxph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 2px;
+  filter: saturate(0.92) contrast(1.03);
+}
+.cxph.n1 img {
+  aspect-ratio: 16/10;
+}
+.cxph.n2 {
+  grid-template-columns: 1fr 1fr;
+}
+.cxph.n2 img {
+  aspect-ratio: 4/5;
+}
+.cxph img {
+  min-width: 0;
+  min-height: 0;
+}
+.cxph.n3 {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  aspect-ratio: 3/2;
+  overflow: hidden;
+}
+.cxph.n3 img:first-child {
+  grid-row: 1/3;
+}
+.cxnb {
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: justify;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+.cxnb p {
+  margin: 0 0 0.6em;
+}
+.cxnb p:first-child::first-letter {
+  float: left;
+  font-size: 3.1em;
+  line-height: 0.82;
+  padding: 4px 6px 0 0;
+  font-weight: 800;
+}
+.cxnews .cxpp:not(.full) .cxnb {
+  max-height: 10.5em;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 60%, transparent);
+  mask-image: linear-gradient(#000 60%, transparent);
+}
+.cxrd {
+  align-self: flex-start;
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: var(--acc);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cxpp.full {
+  padding: 18px 20px 22px;
+}
+.cxpp.full .cxnm b {
+  font-size: clamp(26px, 6vw, 40px);
+}
+.cxpp.full .cxnh {
+  font-size: clamp(22px, 4.6vw, 32px);
+}
+.cxpp.full .cxph.n3 {
+  aspect-ratio: auto;
+  height: min(52vh, 440px);
+}
+.cxpp.full .cxph.n2 img,
+.cxpp.full .cxph.n1 img {
+  aspect-ratio: auto;
+  height: min(52vh, 440px);
+}
+.cxpp.full .cxnb {
+  column-width: 240px;
+  column-gap: 24px;
+  column-rule: 1px solid #1e1a1433;
+  font-size: 15px;
+}
+#cxv .vxs {
+  max-width: min(860px, calc(100vw - 24px));
+}
+#cxv .vxb {
+  padding-top: 4px;
+}
+/* создание */
+#cxeb {
+  overflow-x: hidden;
+}
+.cxh4 {
+  margin: 12px 0 6px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.cxrow {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.cxrow input {
+  flex: 1;
+  min-width: 0;
+}
+#cxeb #cxadd,
+#cxeb #cxpadd {
+  margin: 4px 0 10px;
+}
+#cxphs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.cxpht {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.cxpht img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cxpht button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 26px;
+  height: 26px;
+  min-height: 0;
+  padding: 0;
+  background: #000a;
+  color: #fff;
+  border-radius: 50%;
+}
+#cxeb textarea {
+  width: 100%;
+  resize: vertical;
+}
+/* видео в чате показывает свой кадр */
+.chfile .fic.vth {
+  position: relative;
+  width: 64px;
+  height: 48px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex: none;
+  padding: 0;
+  background: #000;
+}
+.chfile .fic.vth img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.chfile .fic.vth span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: #0004;
+}
+/* любимые треки в профиле: сколько помещается в строку, остальные переносятся ниже */
+.pins {
+  margin: 12px 0 4px;
+}
+.pins h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+}
+.pins h4 em {
+  font-style: normal;
+  color: var(--mute);
+  font-weight: 400;
+  font-size: 12px;
+}
+.pins h4 svg {
+  width: 16px;
+  height: 16px;
+}
+.pinl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pinc {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 200px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 6px 8px 6px 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--panel) 80%, transparent);
+}
+.pinp {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--acc) 25%, transparent);
+  color: var(--ink);
+  cursor: pointer;
+}
+.pinp img,
+.pinp > i {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pinpl {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0006;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.pinp:hover .pinpl,
+.pinp:focus-visible .pinpl,
+.pinc.busy .pinpl {
+  opacity: 1;
+}
+@media (hover: none) {
+  .pinpl {
+    opacity: 0.85;
+  }
+}
+.pint {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.pint b,
+.pint small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pint small {
+  color: var(--mute);
+  font-size: 12px;
+}
+.pinx {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  min-height: 0;
+  padding: 0;
+}
+.pinc .trkp {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 3px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+.pinc .trkp i {
+  display: block;
+  height: 100%;
+  background: var(--acc);
+  width: 0;
+}
+/* сначала настройка приложения */
+#setuphint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--acc) 55%, var(--line));
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--acc) 14%, var(--panel));
+}
+#setuphint > span {
+  display: inline-flex;
+  flex: none;
+  color: var(--acc);
+}
+#setuphint p {
+  flex: 1;
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.3;
+}
+#setuphint .tg {
+  flex: none;
+}
+#setuphint #setupx {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  min-height: 0;
+  padding: 0;
+}
+@media (max-width: 480px) {
+  #setuphint {
+    flex-wrap: wrap;
+  }
+  #setuphint p {
+    flex-basis: calc(100% - 70px);
+  }
+}
+/* название и значок переливаются оттенками неона; один цвет, если так выбрано в настройках */
+@property --lsh {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@keyframes lsh {
+  0%,
+  100% {
+    --lsh: -28;
+  }
+  50% {
+    --lsh: 28;
+  }
+}
+header h1 {
+  --lL: 64%;
+  animation: lsh 7s ease-in-out infinite;
+}
+html.lt header h1 {
+  --lL: 40%;
+}
+header h1 .tt {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--ah) 100% var(--lL)),
+    hsl(calc(var(--ah) + 32) 100% var(--lL)),
+    hsl(calc(var(--ah) - 32) 100% var(--lL)),
+    hsl(var(--ah) 100% var(--lL))
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: ttflow 6s linear infinite;
+}
+html.lt header h1 .tt {
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 6px #fffc);
+}
+header #logo {
+  filter: var(--glow-fx);
+}
+header #logo img {
+  filter: none;
+}
+html.lone header h1 {
+  animation: none;
+  --lsh: 0;
+}
+html.lone header h1 .tt {
+  animation: none;
+  background: none;
+  -webkit-text-fill-color: hsl(var(--ah) 100% var(--lL));
+  color: hsl(var(--ah) 100% var(--lL));
+}
+@media (prefers-reduced-motion: reduce) {
+  header h1,
+  header h1 .tt {
+    animation: none;
+  }
+}
+/* текст поверх картинки получает мягкий ореол противоположного цвета; серый текст на светлом темнее */
+html.lt.hasbg {
+  --mute: color-mix(in srgb, var(--ink) 74%, var(--acc)) !important;
+}
+html:is(.hasbg, .inkfix) :is(h2, h3, .hint, small) {
+  text-shadow:
+    0 0 2px var(--tsh),
+    0 0 8px var(--tsh);
+}
+/* каждая функция в одном месте */
+#hubrm,
+#hubgd,
+#wrb {
+  display: none !important;
+}
+/* меню как в Telegram: ряд реакций сверху, просторные пункты */
+#cm {
+  background: color-mix(in srgb, var(--panel) 94%, transparent) !important;
+  box-shadow:
+    0 10px 32px #0005,
+    0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent) !important;
+}
+#cm .lbl:empty {
+  display: none;
+}
+#cm .lbl:empty + .chips {
+  padding: 6px 6px 4px;
+  gap: 2px;
+  justify-content: space-between;
+}
+#cm .lbl:empty + .chips button {
+  font-size: 20px;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 2px 4px;
+  border-radius: 50%;
+  background: none;
+  transition: transform 0.15s;
+}
+#cm .lbl:empty + .chips button:hover {
+  transform: scale(1.25);
+  background: color-mix(in srgb, var(--acc) 16%, transparent);
+}
+#cm button[role='menuitem']:not(.chips button) {
+  border-radius: 10px;
+}
+#cm .ic {
+  color: var(--acc);
+}
+#cm .danger .ic {
+  color: inherit;
+}
+/* окно отправки музыки файлом */
+.sdw {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 12px;
+  font-size: 15px;
+}
+.sdw svg {
+  color: var(--acc);
+}
+.sdw small {
+  color: var(--mute);
+}
+#vxsendb .set-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+/* любимые треки в виде наклеек */
+.pinl.stk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 14px;
+  padding: 8px 4px 6px;
+}
+.pinl.stk .pinc {
+  position: relative;
+  flex: 0 0 auto;
+  width: 108px;
+  max-width: none;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  transform: rotate(var(--r, 0deg));
+  transition: transform 0.28s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.pinl.stk .pinc:hover,
+.pinl.stk .pinc.cur {
+  transform: rotate(0deg) scale(1.06);
+}
+.pinl.stk .pinc:active {
+  transform: rotate(0deg) scale(0.96);
+}
+.pinl.stk .pinp {
+  width: 98px;
+  height: 98px;
+  border-radius: 24px;
+  border: 4px solid #fff;
+  background: #fff;
+  box-shadow:
+    0 1px 0 #0001,
+    0 8px 18px #0006;
+  overflow: hidden;
+}
+.pinl.stk .pinp img,
+.pinl.stk .pinp > i {
+  border-radius: 20px;
+}
+.pinl.stk .pinp > i {
+  background: color-mix(in srgb, var(--acc) 30%, #fff);
+  color: #1d0b36;
+}
+.pinl.stk .pinp::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(135deg, transparent 50%, #e9e4f2 50%);
+  border-radius: 0 0 20px 0;
+  box-shadow: -2px -2px 4px #0002;
+  pointer-events: none;
+}
+.pinl.stk .pinc.cur .pinp {
+  box-shadow:
+    0 0 0 3px var(--acc),
+    0 10px 24px color-mix(in srgb, var(--acc) 55%, transparent);
+}
+.pinl.stk .pinc.on .pinp img {
+  animation: pinpulse 1.6s ease-in-out infinite;
+}
+@keyframes pinpulse {
+  50% {
+    transform: scale(1.05);
+  }
+}
+.pinl.stk .pint {
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  flex: none;
+}
+.pinl.stk .pint b {
+  font-size: 12.5px;
+  max-width: 100%;
+}
+.pinl.stk .pint small {
+  font-size: 11px;
+  max-width: 100%;
+}
+.pinl.stk .pinx {
+  position: absolute;
+  top: -8px;
+  right: -4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 2px 6px #0004;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.pinl.stk .pinc:hover .pinx,
+.pinl.stk .pinx:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .pinl.stk .pinx {
+    opacity: 1;
+  }
+}
+.pinl.stk .trkp {
+  left: 12px;
+  right: 12px;
+  bottom: auto;
+  top: 90px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pinl.stk .pinc {
+    transition: none;
+  }
+  .pinl.stk .pinc.on .pinp img {
+    animation: none;
+  }
+}
+/* один курсор везде: неоновый остаётся и над полями ввода; без него везде обычная стрелка */
+@media (pointer: fine) {
+  html.ccur input[type],
+  html.ccur input:not([type]),
+  html.ccur textarea,
+  html.ccur [contenteditable] {
+    cursor: none !important;
+  }
+  html:not(.ccur)
+    :is(
+      button,
+      a[href],
+      summary,
+      select,
+      label[for],
+      [role='button'],
+      [role='tab'],
+      [role='option'],
+      [data-svs],
+      input[type='checkbox'],
+      input[type='radio'],
+      input[type='range']
+    ) {
+    cursor: pointer;
+  }
+}
+/* удержание пустого места вокруг окна: оно темнеет, потом окно закрывается */
+.bdhold {
+  animation: bdhold 0.45s linear forwards;
+  -webkit-user-select: none;
+  user-select: none;
+}
+@keyframes bdhold {
+  from {
+    box-shadow: inset 0 0 0 100vmax #0000;
+  }
+  to {
+    box-shadow: inset 0 0 0 100vmax #0007;
+  }
+}
+/* редактор трека: без палитры из обложки */
+#ted .fld:has(> #tpal) {
+  display: none !important;
+}
+/* телефоны: компактная раскладка — кнопки меньше и рядом, список плотнее, текст не крупнее нужного */
+@media (max-width: 600px) {
+  header {
+    padding: 6px 6px 4px 10px !important;
+    gap: 0 !important;
+  }
+  header h1 img,
+  #logo img {
+    width: 30px !important;
+    height: 30px !important;
+  }
+  header button.g,
+  header #add {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+    font-size: 18px !important;
+  }
+  header #add {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    margin-right: 2px !important;
+  }
+  #q {
+    height: 38px !important;
+    font-size: 14.5px !important;
+    padding: 8px 12px 8px 38px !important;
+    margin: 0 10px 8px !important;
+    width: calc(100% - 20px) !important;
+  }
+  #setuphint {
+    font-size: 13.5px !important;
+    padding: 8px 10px !important;
+    margin: 0 8px 8px !important;
+    width: auto !important;
+    gap: 6px !important;
+    border-radius: 14px !important;
+  }
+  #setuphint button {
+    min-height: 32px !important;
+    padding: 5px 12px !important;
+    font-size: 13.5px !important;
+  }
+  #tabs {
+    gap: 4px !important;
+  }
+  #tabs button {
+    padding: 5px 11px !important;
+    font-size: 14px !important;
+    min-height: 32px !important;
+    height: 32px !important;
+  }
+  #srt {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+  }
+  #list {
+    padding: 2px 6px !important;
+  }
+  #list .greet {
+    font-size: 18px !important;
+    margin: 2px 4px 6px !important;
+  }
+  #list .shh {
+    font-size: 17px !important;
+    margin: 8px 2px 4px !important;
+  }
+  #list .tile {
+    height: 44px !important;
+    min-height: 44px !important;
+    font-size: 13.5px !important;
+  }
+  #list .row {
+    padding: 5px 8px !important;
+    margin: 3px 0 1px !important;
+    gap: 8px !important;
+    min-height: 0 !important;
+  }
+  #list .row > svg.nocov,
+  #list .row > img,
+  #list .row > .cv {
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+  }
+  #list .row .n b {
+    font-size: 14.5px !important;
+  }
+  #list .row .n small {
+    font-size: 12px !important;
+  }
+  #list .row .more {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+  }
+  #ft {
+    padding: 6px 8px 8px 6px !important;
+  }
+}
+/* плавающие карточки: перетащить, выбросить, закрыть крестиком */
+.flw {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.flw.fldrag {
+  transition: none !important;
+  animation: none !important;
+  opacity: 0.94;
+  box-shadow: 0 16px 40px #0008;
+}
+.flw.flout {
+  opacity: 0.4;
+  filter: grayscale(0.6);
+}
+.flgone {
+  display: none !important;
+}
+.flw .flx {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  font-size: 14px;
+  opacity: 0.65;
+  z-index: 1;
+}
+.flw .flx:hover {
+  opacity: 1;
+}
+#xfbar.flw {
+  padding-right: 38px;
+}
+/* название и значок: неподвижные (по умолчанию), свой цвет или без значка */
+html.ldef header h1,
+html.lcol header h1 {
+  animation: none;
+  --lsh: 0;
+}
+html.ldef header h1 .tt {
+  animation: none;
+  background: none;
+  -webkit-text-fill-color: var(--acc);
+  color: var(--acc);
+}
+html.ldef header #logo img {
+  filter: none;
+}
+html.lcol header h1 .tt {
+  animation: none;
+  background: none;
+  -webkit-text-fill-color: var(--lcol);
+  color: var(--lcol);
+}
+html.lnoi header #logo {
+  display: none !important;
+}
+#lcolw {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+#lcolw[hidden] {
+  display: none;
+}
+#lcolin {
+  width: 44px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+/* название можно скрыть; если скрыт и значок, остаётся пустое место для правой кнопки */
+html.lnon header h1 .tt {
+  display: none !important;
+}
+html.lnon.lnoi header h1 {
+  min-width: 28px;
+  min-height: 28px;
+}
+/* перетаскивание трека на новое место: линия показывает, куда он встанет */
+#list .row.rdb {
+  box-shadow: inset 0 3px 0 var(--acc);
+}
+#list .row.rda {
+  box-shadow: inset 0 -3px 0 var(--acc);
+}
+#list .row.rdlift {
+  position: relative;
+  z-index: 5;
+  transition: none;
+  box-shadow: 0 10px 28px #0007;
+  background: color-mix(in srgb, var(--panel) 92%, var(--acc));
+  opacity: 0.96;
+}
+#list .row {
+  -webkit-touch-callout: none;
+}
+.ppl li {
+  padding: 0;
+}
+.ppl .pprow {
+  flex: 1;
+  min-width: 0;
+  display: block;
+  text-align: start;
+  background: none;
+  box-shadow: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 12px;
+  border-radius: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ppl .pprow:active {
+  background: color-mix(in srgb, var(--acc) 22%, transparent);
+}
